@@ -329,6 +329,12 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
 .nav-in{background:rgba(255,251,241,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid rgba(20,18,31,.16);box-shadow:0 10px 26px -10px rgba(60,40,10,.45)}
 .h-big{letter-spacing:.02em}
 .bubble{border-radius:20px;box-shadow:0 8px 18px -10px rgba(20,18,31,.6)}
+
+/* Sanftes Atmen der Pose: Brust hebt sich, Füße bleiben am Boden */
+@keyframes breathe{0%,100%{scale:1 1;translate:0 0}45%{scale:1.012 1.03;translate:0 -.4%}}
+.ryu.posed .r-pose{animation:breathe 5.6s ease-in-out infinite}
+#focus .ryu.posed .r-pose{animation-duration:6.4s}
+@media (prefers-reduced-motion:reduce){.ryu.posed .r-pose{animation:none}}
 </style>
 </head>
 <body>
