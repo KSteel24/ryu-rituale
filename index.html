@@ -16,8 +16,8 @@
 <style>
 /* Layout: eine Telefonspalte. Ryu schwebt rechts neben der Begrüßung und ragt in die erste Karte. Pastellkarten, Tuscheschwarz, Gold. */
 :root{
-  --paper:#F7F2E6; --card:#FFFFFF; --ink:#14121F; --ink-soft:#5A5470;
-  --gold:#E8B84A; --gold-deep:#8A6414; --seal:#C23B2B; --line:#E7E2D6;
+  --paper:#F7F2E6; --card:#FFFBF1; --ink:#14121F; --ink-soft:#5A5470;
+  --gold:#E8B84A; --gold-deep:#8A6414; --seal:#C23B2B; --line:#D9CDB4;
   --p1:#CDE7C6; --p2:#F3B4A8; --p3:#F5D88F; --p4:#D9CDF0; --p5:#F6C9A0;
   --night:#1B1136; --night2:#3A2370;
   --display:'Shippori Mincho','Hiragino Mincho ProN',serif;
@@ -301,8 +301,8 @@ h2{font-weight:900;font-size:22px;margin:0}
 @media (prefers-reduced-motion:reduce){*:not(.ryu):not(.ryu *):not(.peek):not(.peek *){animation:none!important;transition:none!important}}
 
 /* Tusche auf japanischer Schriftrolle: Washi-Papier, Tuschekanten, Rollenstäbe und Siegel */
-body{background:var(--paper) url(paper.webp);background-size:420px;text-shadow:0 0 .6px rgba(20,18,31,.5)}
-body::after{content:"";position:fixed;inset:0;background:url(paper.webp);background-size:420px;mix-blend-mode:multiply;opacity:.7;pointer-events:none;z-index:300}
+body{background:var(--paper);text-shadow:0 0 .5px rgba(20,18,31,.35)}
+body::after{content:"";position:fixed;inset:0;background:url(paper.webp);background-size:420px;mix-blend-mode:multiply;opacity:.38;pointer-events:none;z-index:300}
 h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.rank h2{filter:url(#inkf)}
 .bubble,.streak,.btn{text-shadow:none}
 #focus.modalbg{padding:0;background:#EFE5CF url(paper.webp);background-size:420px}
@@ -323,6 +323,12 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
 #focus .hanko{position:absolute;left:22px;top:calc(52px + env(safe-area-inset-top));width:46px;height:46px;border-radius:7px;background:var(--seal);color:#F8E9D6;display:grid;place-items:center;font:800 28px/1 var(--display);transform:rotate(6deg);opacity:.9;filter:url(#inkf);text-shadow:none;box-shadow:inset 0 0 0 2px rgba(248,233,214,.55)}
 #focus .orbit .inner .disc{left:6%}
 #focus .r-pose{transform:scale(1.2) translate(3.5%,3%)}
+
+.habit-body{border:1.5px solid rgba(20,18,31,.14);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 6px 14px -8px rgba(60,40,10,.35)}
+.habit.done .habit-body{box-shadow:none}
+.nav-in{background:rgba(255,251,241,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid rgba(20,18,31,.16);box-shadow:0 10px 26px -10px rgba(60,40,10,.45)}
+.h-big{letter-spacing:.02em}
+.bubble{border-radius:20px;box-shadow:0 8px 18px -10px rgba(20,18,31,.6)}
 </style>
 </head>
 <body>
