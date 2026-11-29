@@ -335,6 +335,7 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
 .ryu.posed .r-pose{animation:breathe 5.6s ease-in-out infinite}
 #focus .ryu.posed .r-pose{animation-duration:6.4s}
 @media (prefers-reduced-motion:reduce){.ryu.posed .r-pose{animation:none}}
+.ryu.posed .r-pose[data-n=meditation_loop]{animation:none!important}
 </style>
 </head>
 <body>
@@ -895,7 +896,7 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
   function spLean(dx){var r=visibleRyu();if(!r)return;sps(r).lnT=dx*4;spStart()}
   act=function(name,ms){_act(name,ms);if(name==='hop'||name==='hello')ryus.forEach(function(r){spJump(r,name==='hop'?15:11,1)})};
   /* Posen aus dem Posenblatt: Stimmung und Auftritte wechseln das Bild, die Federphysik bewegt es wie das Rig */
-  var POSES={sleepy:'sleepy',proud:'proud',zen:'meditation',cheer:'cheering'},camT=new WeakMap();
+  var POSES={sleepy:'sleepy',proud:'proud',zen:'meditation_loop',cheer:'cheering'},camT=new WeakMap();
   function isHero(r){return !r.closest('.peek')}
   function showPose(r,n){var im=r.querySelector('.r-pose');if(!im)return;if(im.getAttribute('data-n')!==n){im.src='poses/'+n+'.webp';im.setAttribute('data-n',n)}r.classList.add('posed')}
   function applyMood(r){if(camT.get(r))return;var p=POSES[r.getAttribute('data-mood')];if(p)showPose(r,p);else r.classList.remove('posed')}
