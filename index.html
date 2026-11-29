@@ -236,7 +236,7 @@ h2{font-weight:900;font-size:22px;margin:0}
 .xbtn svg{width:18px;height:18px}
 .focus-name{margin:0;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
 .orbit{position:relative;width:min(70vw,270px);aspect-ratio:1}
-.orbit svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orbit #fBrush{position:absolute;left:-8%;top:-8%;width:116%;height:116%;pointer-events:none}
 .orbit .glowring{filter:blur(7px);opacity:.7}
 .orbit{animation:orbitb 8s ease-in-out infinite}
 .orbit .inner{position:absolute;inset:11%}
@@ -371,11 +371,7 @@ h2{font-weight:900;font-size:22px;margin:0}
     <button class="xbtn" id="fClose" type="button" aria-label="Timer schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <p class="focus-name" id="focusName"></p>
     <div class="orbit">
-      <svg viewBox="0 0 200 200" aria-hidden="true">
-        <defs><linearGradient id="enso" gradientUnits="userSpaceOnUse" x1="10" y1="20" x2="190" y2="180"><stop offset="0" stop-color="#E8B84A"/><stop offset=".3" stop-color="#6FE3D6"/><stop offset=".62" stop-color="#9A7BFF"/><stop offset=".85" stop-color="#FF9EC4"/><stop offset="1" stop-color="#E8B84A"/></linearGradient></defs>
-        <circle class="glowring" id="fGlow" cx="100" cy="100" r="92" fill="none" stroke="url(#enso)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 600" transform="rotate(-70 100 100)"/>
-        <circle id="fRing" cx="100" cy="100" r="92" fill="none" stroke="url(#enso)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 600" transform="rotate(-70 100 100)"/>
-      </svg>
+      <canvas id="fBrush" aria-hidden="true"></canvas>
       <div class="inner"><div class="disc"></div><span class="ryu" data-ryu data-mood="zen" data-fixed></span></div>
     </div>
     <div class="time" id="fTime" role="timer">10 min 00 s</div>
@@ -717,17 +713,50 @@ h2{font-weight:900;font-size:22px;margin:0}
     var fr=$('#focus .ryu');fr.setAttribute('data-mood','idle');void fr.offsetWidth;fr.setAttribute('data-mood','zen');
     var ob=$('#focus .orbit');ob.style.animation='none';void ob.offsetWidth;ob.style.animation='';
     $('#focus .modal').classList.remove('paused');
-    updateFocus();
+    ringInit();updateFocus();
     T.iv=setInterval(tick,250);
     $('#fPause').focus();
+  }
+  /* Zeitring als trockener Tuschestrich: links satt, nach rechts ausfransend; beim Öffnen wird er gemalt, danach schrumpft er mit der Zeit */
+  var RG=null,ringShow=1;
+  function ringInit(){
+    var orb=$('#focus .orbit'),cv=$('#fBrush'),sz=orb.offsetWidth||260,CW=sz*1.16,dpr=Math.min(3,window.devicePixelRatio||1);
+    cv.width=cv.height=Math.ceil(CW*dpr);var g=cv.getContext('2d');
+    var R=sz*.46,Tk=sz*.09,arc=.92*2*Math.PI,a0=-70*Math.PI/180,cx=CW/2;
+    var th=function(t){return Tk*(1-.55*Math.pow(t,1.3))};
+    var P=function(t,off){var a=a0+t*arc,r=R+off;return [cx+Math.cos(a)*r,cx+Math.sin(a)*r]};
+    var body=[],N=110;
+    for(var n=0;n<=N;n++){var t=n/N*.72,h=th(t)/2*Math.pow(Math.max(0,1-Math.pow(t/.72,2.4)),.8)*(.92+Math.random()*.16);
+      body.push({t:t,o:h+(Math.random()-.5)*Tk*.08,i:-h+(Math.random()-.5)*Tk*.08,j:n<3?Math.random()*.01:0})}
+    var br=[],B=Math.max(40,Math.round(Tk*3));
+    for(var q=0;q<B;q++){
+      var u=(q/(B-1))*2-1,edge=Math.pow(Math.abs(u),1.4),tEnd=Math.min(1,.45+.55*(1-edge)*(.6+Math.random()*.55)+.06);
+      var tS=Math.random()*.03*edge,wd=Math.max(.9,Tk/B*(2.4+Math.random()*2.6)),jy=(Math.random()-.5)*Tk*.06,seg=110,prev=null,gap=false;
+      for(var k=0;k<=seg;k++){
+        var t2=tS+(tEnd-tS)*k/seg,pt=P(t2,u*.5*th(t2)+jy+(Math.random()-.5)*.6);
+        if(Math.random()<.04+t2*.1)gap=!gap&&Math.random()<.6;
+        if(prev&&!gap)br.push({t:t2,a:prev,b:pt,al:Math.max(.3,.97-t2*.5),w:wd*(1-t2*.25)});
+        prev=pt;
+      }
+    }
+    RG={g:g,body:body,br:br,P:P,CW:CW,dpr:dpr};ringShow=0;
+    var t0=Date.now();(function f(){if(!RG||!T)return;var k=Math.min(1,(Date.now()-t0)/1100);ringShow=1-Math.pow(1-k,2.2);ringDraw(Math.min(T.remaining/T.total,ringShow));if(k<1)requestAnimationFrame(f)})();
+  }
+  function ringDraw(frac){
+    if(!RG)return;var g=RG.g,P=RG.P;g.setTransform(RG.dpr,0,0,RG.dpr,0,0);g.clearRect(0,0,RG.CW,RG.CW);
+    if(frac<=0)return;g.lineCap='round';
+    var bd=RG.body.filter(function(v){return v.t<=frac});
+    if(bd.length>1){g.save();g.shadowColor='rgba(232,184,74,.45)';g.shadowBlur=RG.CW*.03;g.fillStyle='rgba(13,11,20,.97)';g.beginPath();
+      var p=P(bd[0].t,bd[0].o);g.moveTo(p[0],p[1]);bd.forEach(function(v){p=P(v.t,v.o);g.lineTo(p[0],p[1])});
+      for(var b=bd.length-1;b>=0;b--){p=P(bd[b].t,bd[b].i);g.lineTo(p[0],p[1])}g.closePath();g.fill();g.restore()}
+    RG.br.forEach(function(s){if(s.t>frac)return;g.strokeStyle='rgba(13,11,20,'+s.al.toFixed(2)+')';g.lineWidth=s.w;g.beginPath();g.moveTo(s.a[0],s.a[1]);g.lineTo(s.b[0],s.b[1]);g.stroke()});
   }
   function updateFocus(){
     $('#fTime').textContent=fmt(T.remaining);
     var ph=Math.floor((T.total-T.remaining)/4)%2;
     $('#focus').setAttribute('data-phase',T.running?(ph===0?'in':'out'):'pause');
     $('#fPhase').textContent=T.running?(ph===0?'Einatmen':'Ausatmen'):'Pausiert';
-    var c=2*Math.PI*92,len=(c*0.92*(T.remaining/T.total)).toFixed(1);
-    ['#fRing','#fGlow'].forEach(function(s){$(s).setAttribute('stroke-dasharray',len+' '+c.toFixed(1))});
+    ringDraw(Math.min(T.remaining/T.total,ringShow));
   }
   function tick(){
     if(!T||!T.running)return;
