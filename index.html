@@ -847,7 +847,7 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
 
   /* Feier */
   var raf=null;
-  function celebrate(name){cameoSeq([['t06',170],['jump',230],['t04',1000],['landing',260],['t12',1000]]);
+  function celebrate(name){cameoSeq([['n_b_crouch',170],['n_b_jumpv',230],['n_b_cheers',1000],['landing',260],['n_b_finish',1000]]);
     $('#celeT').textContent=name;
     $('#cele').classList.add('open');$('#celeOk').focus();
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -930,10 +930,10 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
   function cameoSeq(st){ryus.filter(isHero).forEach(function(r){if(r.offsetParent===null)return;clearTimeout(camT.get(r));var t=0,last;st.forEach(function(s,i){setTimeout(function(){showPose(r,s[0]);if(i===1)spJump(r,12,1)},t);t+=s[1]});last=setTimeout(function(){camT.set(r,0);applyMood(r)},t);camT.set(r,last)})}
   function cameo(n,ms){ryus.filter(isHero).forEach(function(r){if(r.offsetParent===null)return;clearTimeout(camT.get(r));showPose(r,n);spJump(r,8,0);camT.set(r,setTimeout(function(){camT.set(r,0);applyMood(r)},ms))})}
   if(window.MutationObserver){var mo=new MutationObserver(function(ms){ms.forEach(function(m){applyMood(m.target)})});ryus.filter(isHero).forEach(function(r){mo.observe(r,{attributes:true,attributeFilter:['data-mood']});applyMood(r)})}
-  setTimeout(function(){['happy','waving','surprised','painting','cheering','pipe','reading','thinking','calm','bowing','sleepy','proud','meditation','t04','t06','t12','jump','landing'].forEach(function(n){var i=new Image();i.src='poses/'+n+'.webp'})},2500);
-  setInterval(function(){if(document.hidden||asleep||perf||Date.now()-lastPtr<8000||Date.now()-lastAct<8000)return;if(tab!=='home')return;cameo(pick(['pipe','pipe','reading','thinking','calm','bowing','waving']),8000)},30000);
+  setTimeout(function(){['happy','waving','surprised','painting','cheering','pipe','reading','thinking','calm','bowing','sleepy','proud','meditation','landing','n_b_crouch','n_b_jumpv','n_b_cheers','n_b_finish','n_b_goodjob','n_b_applause','n_b_yes','n_b_keepup','n_a_wink','n_a_wink','n_b_waiting','n_b_stillwait','n_b_why','n_b_whatsthat','n_a_shrug1','n_a_playful'].forEach(function(n){var i=new Image();i.src='poses/'+n+'.webp'})},2500);
+  setInterval(function(){if(document.hidden||asleep||perf||Date.now()-lastPtr<8000||Date.now()-lastAct<8000)return;if(tab!=='home')return;cameo(pick(['pipe','pipe','reading','thinking','calm','bowing','waving','n_a_wink','n_b_waiting','n_b_stillwait','n_b_why','n_b_whatsthat','n_a_shrug1','n_a_playful']),8000)},30000);
   setTimeout(function(){if(!document.hidden&&tab==='home'&&Date.now()-lastPtr>4000)cameo('pipe',9000)},9000);
-  var pokeN=0;function poke(){touch(true);look(-1,.2);ryus.forEach(spSquish);if(Math.random()<.6)cameo(pick(['happy','waving','surprised','proud','cheering']),1900);var R=[['hop',900],['wave',1300],['wiggle',650],['nod',700]],x=R[pokeN++%R.length];act(x[0],x[1]);burst(7);quip(pick(TAPQ))}
+  var pokeN=0;function poke(){touch(true);look(-1,.2);ryus.forEach(spSquish);if(Math.random()<.6)cameo(pick(['happy','waving','surprised','proud','cheering','n_b_goodjob','n_b_applause','n_b_yes','n_b_keepup','n_a_wink']),1900);var R=[['hop',900],['wave',1300],['wiggle',650],['nod',700]],x=R[pokeN++%R.length];act(x[0],x[1]);burst(7);quip(pick(TAPQ))}
   $('#ryuBtn').onclick=poke;$('#ryuBig').onclick=poke;
   var tiltQ=false,tp=null,lastPtr=0;
   /* Idle-Leben: Blick wandert, gelegentlich Kopfnicken und Winken */
