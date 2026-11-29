@@ -336,6 +336,20 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
 #focus .ryu.posed .r-pose{animation-duration:6.4s}
 @media (prefers-reduced-motion:reduce){.ryu.posed .r-pose{animation:none}}
 .ryu.posed .r-pose[data-n=meditation_loop]{animation:none!important}
+
+/* Meditation: Pose in vier Ebenen (Körper, Kopf, Schwanz, Heiligenschein), jede bewegt sich eigen */
+.pp{display:none}
+.ryu.lay.posed .pp{display:block}
+.ryu.lay .r-pose:not(.pp){opacity:0!important}
+@keyframes lb{0%,100%{scale:1 1}45%{scale:1.012 1.03}}
+@keyframes lh{0%,100%{translate:0 0;rotate:-1.2deg}45%{translate:0 -1.1%;rotate:1.4deg}}
+@keyframes lt{0%,100%{translate:0 0;rotate:-3.5deg}50%{translate:0 -.3%;rotate:4.5deg}}
+@keyframes la{0%,100%{translate:0 -2.4%;scale:1}45%{translate:0 -4.2%;scale:1.03}}
+.ryu.posed .pp.pb{transform-origin:50% 100%;animation:lb 6s ease-in-out infinite}
+.ryu.posed .pp.ph{transform-origin:50% 63.5%;animation:lh 6s ease-in-out infinite}
+.ryu.posed .pp.pt{transform-origin:73% 95%;animation:lt 4.8s ease-in-out infinite}
+.ryu.posed .pp.pa{transform-origin:50% 23%;animation:la 6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.ryu.posed .pp{animation:none!important}}
 </style>
 </head>
 <body>
@@ -898,7 +912,8 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
   /* Posen aus dem Posenblatt: Stimmung und Auftritte wechseln das Bild, die Federphysik bewegt es wie das Rig */
   var POSES={sleepy:'sleepy',proud:'proud',zen:'meditation',cheer:'cheering'},camT=new WeakMap();
   function isHero(r){return !r.closest('.peek')}
-  function showPose(r,n){var im=r.querySelector('.r-pose');if(!im)return;if(im.getAttribute('data-n')!==n){im.src='poses/'+n+'.webp';im.setAttribute('data-n',n)}r.classList.add('posed')}
+  function layers(r,im,n){var L=r._L;if(!L){L=r._L=[];var ref=im;[['pb','body'],['pt','tail'],['ph','head'],['pa','halo']].forEach(function(c){var e=document.createElement('img');e.className='r-pose pp '+c[0];e.alt='';e.decoding='async';e.src='poses/med_'+c[1]+'.webp';ref.parentNode.insertBefore(e,ref.nextSibling);ref=e;L.push(e)})}r.classList.add('lay')}
+  function showPose(r,n){var im=r.querySelector('.r-pose');if(!im)return;if(im.getAttribute('data-n')!==n){im.src='poses/'+n+'.webp';im.setAttribute('data-n',n)}if(n==='meditation')layers(r,im,n);else r.classList.remove('lay');r.classList.add('posed')}
   function applyMood(r){if(camT.get(r))return;var p=POSES[r.getAttribute('data-mood')];if(p)showPose(r,p);else r.classList.remove('posed')}
   function cameo(n,ms){ryus.filter(isHero).forEach(function(r){if(r.offsetParent===null)return;clearTimeout(camT.get(r));showPose(r,n);spJump(r,8,0);camT.set(r,setTimeout(function(){camT.set(r,0);applyMood(r)},ms))})}
   if(window.MutationObserver){var mo=new MutationObserver(function(ms){ms.forEach(function(m){applyMood(m.target)})});ryus.filter(isHero).forEach(function(r){mo.observe(r,{attributes:true,attributeFilter:['data-mood']});applyMood(r)})}
