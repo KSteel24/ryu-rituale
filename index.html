@@ -69,7 +69,14 @@ h1{font-weight:900;font-size:32px;line-height:1.08;margin:0;text-wrap:balance}
 .ryu.a-yawn .r-bodywrap .r-eyes{animation:none;opacity:1}
 .ryu.a-yawn .m-smile{opacity:0}.ryu.a-yawn .m-open{opacity:1}
 .ryu.a-yawn .r-headi{animation:yawnh 1.5s ease-in-out}
-.ryu.a-yawn .r-armg,.ryu.a-stretch .r-tailg{position:absolute;inset:0;transform-origin:83.5% 77.8%;animation:tailidle 4.6s ease-in-out infinite}
+.ryu.a-yawn .r-armg,.ryu.a-stretch .r-headb{opacity:0}
+.ryu.back .r-headb{opacity:1}
+.ryu.back .r-pclip,.ryu.back .r-mouth,.ryu.back .r-bodywrap .r-eyes{opacity:0!important;animation:none}
+.ryu.away{visibility:hidden}
+.jumper{position:fixed;z-index:80;pointer-events:none;aspect-ratio:772/900;transform-origin:0 0;filter:drop-shadow(0 6px 8px rgba(20,18,31,.25))}
+.jumper .r-fig{animation:none}
+.jumper.swish .r-tailg{animation:swish .56s ease-in-out 2}
+.r-tailg{position:absolute;inset:0;transform-origin:83.5% 77.8%;animation:tailidle 4.6s ease-in-out infinite}
 .ryu.swish .r-tailg{animation:swish 1.15s cubic-bezier(.4,.1,.3,1)}
 .ryu[data-mood=sleepy] .r-tailg{animation:none;transform:rotate(5deg)}
 .ink{position:fixed;inset:0;width:100vw;height:100vh;z-index:95;pointer-events:none}
@@ -459,7 +466,7 @@ h2{font-weight:900;font-size:22px;margin:0}
   function totalDone(){return Object.keys(state.log).reduce(function(n,k){return n+state.log[k].length},0)}
 
   var reduced=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var RYU_HTML='<span class="r-shadow"></span><span class="r-tilt"><span class="r-fig"><span class="r-act"><span class="r-aura"></span><span class="r-bodywrap"><img class="r-body" src="ryu_body.webp" alt="" width="772" height="900" decoding="async"><span class="r-tailg"><img class="r-tail" src="ryu_tail.webp" alt="" width="772" height="900" decoding="async"></span><span class="r-armg"><img class="r-arm" src="ryu_arm.webp" alt="" width="772" height="900" decoding="async"></span><span class="r-headg"><span class="r-headi"><img class="r-head" src="ryu_head.webp" alt="" width="772" height="900" decoding="async"><span class="r-pclip"><img class="r-pupil" src="ryu_pupil.webp" alt="" width="772" height="900" decoding="async"></span><img class="r-eyes" src="ryu_eyes.webp" alt="" width="772" height="900" decoding="async"><svg class="r-mouth" viewBox="0 0 772 900" aria-hidden="true"><g class="m-smile"><path d="M226 386 Q292 402 352 376"/><path d="M352 376 Q358 372 361 365"/></g><g class="m-open"><path class="mo" d="M240 388 Q296 408 362 372 Q346 404 300 405 Q258 404 240 388Z"/><path class="mt" d="M276 402 Q300 390 326 396 Q312 405 292 405Z"/></g><g class="m-flat"><path d="M236 389 Q290 396 340 384"/></g></svg></span></span></span><img class="r-halo" src="ryu_halo.webp" alt="" width="772" height="900" decoding="async"><i class="drip"></i><i class="drip d2"></i><i class="drip d3"></i><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i><i class="spark s5"></i><b class="zz">z</b><b class="zz z2">z</b></span></span></span>';
+  var RYU_HTML='<span class="r-shadow"></span><span class="r-tilt"><span class="r-fig"><span class="r-act"><span class="r-aura"></span><span class="r-bodywrap"><img class="r-body" src="ryu_body.webp" alt="" width="772" height="900" decoding="async"><span class="r-tailg"><img class="r-tail" src="ryu_tail.webp" alt="" width="772" height="900" decoding="async"></span><span class="r-armg"><img class="r-arm" src="ryu_arm.webp" alt="" width="772" height="900" decoding="async"></span><span class="r-headg"><span class="r-headi"><img class="r-head" src="ryu_head.webp" alt="" width="772" height="900" decoding="async"><img class="r-headb" src="ryu_headb.webp" alt="" width="772" height="900" decoding="async"><span class="r-pclip"><img class="r-pupil" src="ryu_pupil.webp" alt="" width="772" height="900" decoding="async"></span><img class="r-eyes" src="ryu_eyes.webp" alt="" width="772" height="900" decoding="async"><svg class="r-mouth" viewBox="0 0 772 900" aria-hidden="true"><g class="m-smile"><path d="M226 386 Q292 402 352 376"/><path d="M352 376 Q358 372 361 365"/></g><g class="m-open"><path class="mo" d="M240 388 Q296 408 362 372 Q346 404 300 405 Q258 404 240 388Z"/><path class="mt" d="M276 402 Q300 390 326 396 Q312 405 292 405Z"/></g><g class="m-flat"><path d="M236 389 Q290 396 340 384"/></g></svg></span></span></span><img class="r-halo" src="ryu_halo.webp" alt="" width="772" height="900" decoding="async"><i class="drip"></i><i class="drip d2"></i><i class="drip d3"></i><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i><i class="spark s5"></i><b class="zz">z</b><b class="zz z2">z</b></span></span></span>';
   document.querySelectorAll('[data-ryu]').forEach(function(el){
     el.innerHTML=RYU_HTML;el.setAttribute('role','img');el.setAttribute('aria-label','Ryu, der Tinten-Drache mit goldenem Heiligenschein');
     if(!el.getAttribute('data-mood'))el.setAttribute('data-mood','idle');
@@ -611,11 +618,11 @@ h2{font-weight:900;font-size:22px;margin:0}
     save();renderAll();
     var all=state.habits.length&&doneToday().length===state.habits.length;
     touch(true);
-    if(on){var card=document.querySelector('[data-act=toggle][data-id="'+id+'"]');fly(card);act('hop',900);paintCheck(card);setTimeout(function(){quip('Durchgestrichen.',2200)},300);burst(10);if(!all)quip(pick(DONEQ))}else quip('Kein Problem. Nächster Versuch.');
+    if(on){var card=document.querySelector('[data-act=toggle][data-id="'+id+'"]');if(!perform(card)){fly(card);act('hop',900);setTimeout(function(){quip('Durchgestrichen.',2200)},300)}burst(10);if(!all)quip(pick(DONEQ))}else quip('Kein Problem. Nächster Versuch.');
     if(on&&all&&state.celebrated!==k){
       state.celebrated=k;save();
       var h=state.habits.filter(function(x){return x.id===id})[0];
-      celebrate(h?h.name:'Alles erledigt');
+      afterPerf(function(){celebrate(h?h.name:'Alles erledigt')});
     }
   }
   function toggle(id){markDone(id,doneIds().indexOf(id)<0)}
@@ -812,12 +819,12 @@ h2{font-weight:900;font-size:22px;margin:0}
     var vx=772-645,vy=382-700,x=645+vx*Math.cos(a)-vy*Math.sin(a),y=700+vx*Math.sin(a)+vy*Math.cos(a);
     return {x:b.left+x*k,y:b.top+y*k,k:k};
   }
-  function inkPath(d,w,delay,dur,keep,color){
+  function inkPath(d,w,delay,dur,keep,color,ease){
     var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','ink');
     var mk=function(sw,col,op,off){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',col);p.setAttribute('stroke-width',sw);p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');p.setAttribute('opacity',op);if(off)p.setAttribute('transform','translate('+off+')');svg.appendChild(p);return p};
     var main=mk(w,color||'#0d0b14',.94),hi=mk(Math.max(2,w*.2),'#E8B84A',.9,'-'+(w*.18)+' -'+(w*.2));
     document.body.appendChild(svg);
-    [main,hi].forEach(function(p){var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;if(p.animate)p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:dur,delay:delay,easing:'cubic-bezier(.5,.1,.3,1)',fill:'forwards'})});
+    [main,hi].forEach(function(p){var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;if(p.animate)p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:dur,delay:delay,easing:ease||'cubic-bezier(.5,.1,.3,1)',fill:'forwards'})});
     if(svg.animate)svg.animate([{opacity:1},{opacity:0}],{duration:600,delay:delay+dur+keep,fill:'forwards'});
     setTimeout(function(){svg.remove()},delay+dur+keep+700);
     return svg;
@@ -831,6 +838,52 @@ h2{font-weight:900;font-size:22px;margin:0}
   function tipAt(deg){
     var r=visibleRyu();if(!r)return null;var b=r.getBoundingClientRect(),k=b.width/772,a=deg*Math.PI/180;
     var vx=772-645,vy=382-700;return {x:b.left+(645+vx*Math.cos(a)-vy*Math.sin(a))*k,y:b.top+(700+vx*Math.sin(a)+vy*Math.cos(a))*k,k:k};
+  }
+  /* Auftritt: Ryu springt auf die Aufgabe, dreht uns den Rücken zu und streicht mit dem Pinsel-Schwanz darüber. */
+  var perf=false,perfQ=[];
+  function afterPerf(fn){if(perf)perfQ.push(fn);else fn()}
+  function perform(card){
+    var hero=visibleRyu();
+    if(perf||!hero||!card||!document.body.animate){paintCheck(card);return false}
+    perf=true;
+    var hb=hero.getBoundingClientRect(),c=card.getBoundingClientRect();
+    var Wd=Math.max(84,Math.min(112,c.height*1.15)),Hd=Wd*900/772;
+    var j=document.createElement('div');j.className='ryu jumper';j.setAttribute('data-mood','idle');j.innerHTML=RYU_HTML;
+    j.style.width=Wd+'px';j.style.left=hb.left+'px';j.style.top=hb.top+'px';
+    var s0=hb.width/Wd;document.body.appendChild(j);hero.classList.add('away');
+    var from={x:hb.left,y:hb.top},land={x:c.right-Wd*1.05,y:c.bottom-Hd*.97};
+    function jump(a,b,dur,sA,sB,cb,peak){
+      var dx=b.x-a.x,dy=b.y-a.y;
+      var an=j.animate([{transform:'translate(0,0) scale('+sA+')'},{transform:'translate('+(dx*.5)+'px,'+(dy*.5-peak)+'px) scale('+((sA+sB)/2)+')',offset:.5},{transform:'translate('+dx+'px,'+dy+'px) scale('+sB+')'}],{duration:dur,easing:'cubic-bezier(.35,.1,.35,1)',fill:'forwards'});
+      an.onfinish=function(){an.cancel();j.style.left=b.x+'px';j.style.top=b.y+'px';j.style.transform='scale('+sB+')';cb&&cb()};
+    }
+    /* 1) Sprung vom Held auf die Karte, im Flug dreht er sich weg */
+    setTimeout(function(){j.classList.add('back')},260);
+    jump(from,land,720,s0,1,function(){
+      /* 2) Landung, dann streichen: er wandert nach links, der Strich wächst mit */
+      var y0=c.top+c.height*.52,x0=land.x+Wd*.5,x1=c.left+c.width*.05,pts=[];
+      for(var i=0;i<=10;i++){var t=i/10;pts.push((x0+(x1-x0)*t).toFixed(1)+' '+(y0+Math.sin(t*7)*c.height*.04-t*c.height*.04).toFixed(1))}
+      splat(x0,y0,8);j.classList.add('swish');
+      var dur=1050;
+      inkPath('M'+pts.join(' L'),Math.max(9,c.height*.17),0,dur,1200,null,'linear');
+      var walk=j.animate([{transform:'scale(1) translate(0,0)'},{transform:'scale(1) translate('+((x1-x0))+'px,'+'0)'}],{duration:dur,easing:'linear',fill:'forwards'});
+      var hop=setInterval(function(){fx(j,'a-nod',300)},0);clearInterval(hop);
+      walk.onfinish=function(){
+        walk.cancel();j.style.left=(land.x+(x1-x0))+'px';
+        splat(x1,y0,10);burst(8);
+        /* 3) zurück zum Held, wieder mit Gesicht */
+        setTimeout(function(){
+          var hb2=hero.getBoundingClientRect(),to={x:hb2.left,y:hb2.top},cur={x:land.x+(x1-x0),y:land.y};
+          setTimeout(function(){j.classList.remove('back')},260);
+          jump(cur,to,640,1,hb2.width/Wd,function(){
+            j.remove();hero.classList.remove('away');perf=false;
+            act('hop',900);quip('Durchgestrichen.',2400);
+            var q=perfQ.splice(0);q.forEach(function(f){f()});
+          },70);
+        },350);
+      };
+    },110);
+    return true;
   }
   function paintCheck(card){
     var p0=tipAt(10),p1=tipAt(-20);if(!p0||!card)return;
