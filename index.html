@@ -611,7 +611,7 @@ h2{font-weight:900;font-size:22px;margin:0}
     save();renderAll();
     var all=state.habits.length&&doneToday().length===state.habits.length;
     touch(true);
-    if(on){var card=document.querySelector('[data-act=toggle][data-id="'+id+'"]');fly(card);act('hop',900);paintCheck(card);burst(10);if(!all)quip(pick(DONEQ))}else quip('Kein Problem. Nächster Versuch.');
+    if(on){var card=document.querySelector('[data-act=toggle][data-id="'+id+'"]');fly(card);act('hop',900);paintCheck(card);setTimeout(function(){quip('Durchgestrichen.',2200)},300);burst(10);if(!all)quip(pick(DONEQ))}else quip('Kein Problem. Nächster Versuch.');
     if(on&&all&&state.celebrated!==k){
       state.celebrated=k;save();
       var h=state.habits.filter(function(x){return x.id===id})[0];
@@ -838,11 +838,12 @@ h2{font-weight:900;font-size:22px;margin:0}
     /* 1) Pinselschwung in der Luft: folgt genau der Bahn der Pinselspitze */
     var R=Math.hypot(p0.x-(p0.x-127*p0.k),p0.y-(p0.y+318*p0.k))*1.0;
     inkPath('M'+p0.x.toFixed(1)+' '+p0.y.toFixed(1)+' A'+R.toFixed(1)+' '+R.toFixed(1)+' 0 0 0 '+p1.x.toFixed(1)+' '+p1.y.toFixed(1),Math.max(5,p0.k*34),160,420,500);
-    /* 2) Häkchen auf die Karte */
-    var c=card.getBoundingClientRect();
-    var sx=c.left+c.width*.76,sy=c.top+c.height*.52,mx=c.left+c.width*.83,my=c.top+c.height*.72,ex=c.left+c.width*.94,ey=c.top+c.height*.24;
-    inkPath('M'+sx.toFixed(1)+' '+sy.toFixed(1)+' L'+mx.toFixed(1)+' '+my.toFixed(1)+' L'+ex.toFixed(1)+' '+ey.toFixed(1),Math.max(8,c.height*.13),520,420,900);
-    setTimeout(function(){splat(ex,ey,10);burst(8)},900);
+    /* 2) Pinselstrich quer durch die Aufgabe: von rechts (Ryu) nach links */
+    var c=card.getBoundingClientRect(),y0=c.top+c.height*.5,x0=c.right-c.width*.06,x1=c.left+c.width*.05,pts=[];
+    for(var i=0;i<=10;i++){var t=i/10;pts.push((x0+(x1-x0)*t).toFixed(1)+' '+(y0+Math.sin(t*7)*c.height*.045-t*c.height*.05).toFixed(1))}
+    setTimeout(function(){splat(x0,y0,8)},480);
+    inkPath('M'+pts.join(' L'),Math.max(9,c.height*.17),500,520,1300);
+    setTimeout(function(){splat(x1,y0,10);burst(8)},1000);
   }
   function paintEnso(){
     var r=visibleRyu();if(!r)return;var b=r.getBoundingClientRect(),cx=b.left+b.width*.04,cy=b.top+b.height*.3,R=Math.max(26,b.width*.12);
