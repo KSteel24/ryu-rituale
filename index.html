@@ -847,11 +847,11 @@ h2{font-weight:900;font-size:22px;margin:0}
     if(perf||!hero||!card||!document.body.animate){paintCheck(card);return false}
     perf=true;
     var hb=hero.getBoundingClientRect(),c=card.getBoundingClientRect();
-    var Wd=Math.max(84,Math.min(112,c.height*1.15)),Hd=Wd*900/772;
+    var Hd=Math.max(80,Math.min(118,c.height*1.12)),Wd=Hd*772/900;
     var j=document.createElement('div');j.className='ryu jumper';j.setAttribute('data-mood','idle');j.innerHTML=RYU_HTML;
     j.style.width=Wd+'px';j.style.left=hb.left+'px';j.style.top=hb.top+'px';
     var s0=hb.width/Wd;document.body.appendChild(j);hero.classList.add('away');
-    var from={x:hb.left,y:hb.top},land={x:c.right-Wd*1.05,y:c.bottom-Hd*.97};
+    var from={x:hb.left,y:hb.top},land={x:c.right-Wd*1.25,y:c.bottom-Hd-2};
     function jump(a,b,dur,sA,sB,cb,peak){
       var dx=b.x-a.x,dy=b.y-a.y;
       var an=j.animate([{transform:'translate(0,0) scale('+sA+')'},{transform:'translate('+(dx*.5)+'px,'+(dy*.5-peak)+'px) scale('+((sA+sB)/2)+')',offset:.5},{transform:'translate('+dx+'px,'+dy+'px) scale('+sB+')'}],{duration:dur,easing:'cubic-bezier(.35,.1,.35,1)',fill:'forwards'});
@@ -861,7 +861,7 @@ h2{font-weight:900;font-size:22px;margin:0}
     setTimeout(function(){j.classList.add('back')},260);
     jump(from,land,720,s0,1,function(){
       /* 2) Landung, dann streichen: er wandert nach links, der Strich wächst mit */
-      var y0=c.top+c.height*.52,x0=land.x+Wd*.5,x1=c.left+c.width*.05,pts=[];
+      var y0=land.y+Hd*.55,x0=land.x+Wd*.5,x1=c.left+c.width*.05,pts=[];
       for(var i=0;i<=10;i++){var t=i/10;pts.push((x0+(x1-x0)*t).toFixed(1)+' '+(y0+Math.sin(t*7)*c.height*.04-t*c.height*.04).toFixed(1))}
       splat(x0,y0,8);j.classList.add('swish');
       var dur=1050;
