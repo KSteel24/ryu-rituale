@@ -69,18 +69,18 @@ h1{font-weight:900;font-size:32px;line-height:1.08;margin:0;text-wrap:balance}
 .ryu.a-yawn .r-bodywrap .r-eyes{animation:none;opacity:1}
 .ryu.a-yawn .m-smile{opacity:0}.ryu.a-yawn .m-open{opacity:1}
 .ryu.a-yawn .r-headi{animation:yawnh 1.5s ease-in-out}
-.ryu.a-yawn .r-armg,.ryu.a-stretch .r-headb{opacity:0}
+.r-headb{opacity:0}
 .ryu.back .r-headb{opacity:1}
 .ryu.back .r-pclip,.ryu.back .r-mouth,.ryu.back .r-bodywrap .r-eyes{opacity:0!important;animation:none}
 .ryu.away{visibility:hidden}
 .jumper{position:fixed;z-index:80;pointer-events:none;aspect-ratio:772/900;transform-origin:0 0;filter:drop-shadow(0 6px 8px rgba(20,18,31,.25))}
 .jumper .r-fig{animation:none}
-.jumper.swish .r-tailg{animation:swish .56s ease-in-out 2}
+.jumper.swish .r-tailg{animation:swish .5s ease-in-out 1}
 .r-tailg{position:absolute;inset:0;transform-origin:83.5% 77.8%;animation:tailidle 4.6s ease-in-out infinite}
 .ryu.swish .r-tailg{animation:swish 1.15s cubic-bezier(.4,.1,.3,1)}
 .ryu[data-mood=sleepy] .r-tailg{animation:none;transform:rotate(5deg)}
 .ink{position:fixed;inset:0;width:100vw;height:100vh;z-index:95;pointer-events:none}
-.r-armg{animation:armstretch 1.5s ease-in-out}
+.ryu.a-yawn .r-armg,.ryu.a-stretch .r-armg{animation:armstretch 1.5s ease-in-out}
 .ryu.a-stretch .r-act{animation:stretch 1.5s ease-in-out}
 .ryu.a-stretch .r-headi{animation:yawnh 1.5s ease-in-out}
 .ryu.a-sigh .r-headi{animation:sigh 1.6s ease-in-out}.ryu.a-sigh .m-smile{opacity:0}.ryu.a-sigh .m-flat{opacity:1}
@@ -824,7 +824,7 @@ h2{font-weight:900;font-size:22px;margin:0}
     var mk=function(sw,col,op,off){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',col);p.setAttribute('stroke-width',sw);p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');p.setAttribute('opacity',op);if(off)p.setAttribute('transform','translate('+off+')');svg.appendChild(p);return p};
     var main=mk(w,color||'#0d0b14',.94),hi=mk(Math.max(2,w*.2),'#E8B84A',.9,'-'+(w*.18)+' -'+(w*.2));
     document.body.appendChild(svg);
-    [main,hi].forEach(function(p){var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;if(p.animate)p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:dur,delay:delay,easing:ease||'cubic-bezier(.5,.1,.3,1)',fill:'forwards'})});
+    [main,hi].forEach(function(p){var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;if(p.animate){if(Array.isArray(ease))p.animate(ease.map(function(k){return {strokeDashoffset:L*(1-k.p),offset:k.t,easing:'ease-in-out'}}),{duration:dur,delay:delay,easing:'linear',fill:'forwards'});else p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:dur,delay:delay,easing:ease||'cubic-bezier(.5,.1,.3,1)',fill:'forwards'})}});
     if(svg.animate)svg.animate([{opacity:1},{opacity:0}],{duration:600,delay:delay+dur+keep,fill:'forwards'});
     setTimeout(function(){svg.remove()},delay+dur+keep+700);
     return svg;
@@ -851,37 +851,61 @@ h2{font-weight:900;font-size:22px;margin:0}
     var j=document.createElement('div');j.className='ryu jumper';j.setAttribute('data-mood','idle');j.innerHTML=RYU_HTML;
     j.style.width=Wd+'px';j.style.left=hb.left+'px';j.style.top=hb.top+'px';
     var s0=hb.width/Wd;document.body.appendChild(j);hero.classList.add('away');
-    var from={x:hb.left,y:hb.top},land={x:c.right-Wd*1.25,y:c.bottom-Hd-2};
+    var from={x:hb.left,y:hb.top};
+    var xl=Math.max(2,c.left+4),xr=c.right-Wd*1.05,ly=c.bottom-Hd-2,land={x:xl,y:ly};
     function jump(a,b,dur,sA,sB,cb,peak){
       var dx=b.x-a.x,dy=b.y-a.y;
       var an=j.animate([{transform:'translate(0,0) scale('+sA+')'},{transform:'translate('+(dx*.5)+'px,'+(dy*.5-peak)+'px) scale('+((sA+sB)/2)+')',offset:.5},{transform:'translate('+dx+'px,'+dy+'px) scale('+sB+')'}],{duration:dur,easing:'cubic-bezier(.35,.1,.35,1)',fill:'forwards'});
       an.onfinish=function(){an.cancel();j.style.left=b.x+'px';j.style.top=b.y+'px';j.style.transform='scale('+sB+')';cb&&cb()};
     }
-    /* 1) Sprung vom Held auf die Karte, im Flug dreht er sich weg */
+    /* Schritt für Schritt von xa nach xb: n Schritte, jeder mit kleinem Hüpfer; gibt die Zeitpunkte der Schrittenden zurück */
+    function steps(xa,xb,n,stepMs,onStep,cb){
+      var hop=Math.max(5,Hd*.07),kf=[],dx=xb-xa;
+      for(var i=0;i<n;i++){
+        var t0=i/n,x0=dx*i/n,x1=dx*(i+1)/n;
+        kf.push({offset:t0,transform:'translate('+x0+'px,0) scale(1)',easing:'ease-out'});
+        kf.push({offset:t0+.4/n,transform:'translate('+(x0+(x1-x0)*.55)+'px,'+(-hop)+'px) scale(1.02,.97)',easing:'ease-in'});
+        kf.push({offset:t0+.78/n,transform:'translate('+x1+'px,0) scale(1,1)'});
+      }
+      kf.push({offset:1,transform:'translate('+dx+'px,0) scale(1)'});
+      var an=j.animate(kf,{duration:n*stepMs,easing:'linear',fill:'forwards'});
+      for(var q=0;q<n;q++)(function(q){setTimeout(function(){onStep&&onStep(q)},q*stepMs)})(q);
+      an.onfinish=function(){an.cancel();j.style.left=(parseFloat(j.style.left)+dx)+'px';j.style.transform='scale(1)';cb&&cb()};
+    }
+    function tick(){j.classList.remove('swish');void j.offsetWidth;j.classList.add('swish')}
+    /* 1) Sprung vom Held auf das linke Ende der Aufgabe, im Flug dreht er sich weg */
     setTimeout(function(){j.classList.add('back')},260);
-    jump(from,land,720,s0,1,function(){
-      /* 2) Landung, dann streichen: er wandert nach links, der Strich wächst mit */
-      var y0=land.y+Hd*.55,x0=land.x+Wd*.5,x1=c.left+c.width*.05,pts=[];
-      for(var i=0;i<=10;i++){var t=i/10;pts.push((x0+(x1-x0)*t).toFixed(1)+' '+(y0+Math.sin(t*7)*c.height*.04-t*c.height*.04).toFixed(1))}
-      splat(x0,y0,8);j.classList.add('swish');
-      var dur=1050;
-      inkPath('M'+pts.join(' L'),Math.max(9,c.height*.17),0,dur,1200,null,'linear');
-      var walk=j.animate([{transform:'scale(1) translate(0,0)'},{transform:'scale(1) translate('+((x1-x0))+'px,'+'0)'}],{duration:dur,easing:'linear',fill:'forwards'});
-      var hop=setInterval(function(){fx(j,'a-nod',300)},0);clearInterval(hop);
-      walk.onfinish=function(){
-        walk.cancel();j.style.left=(land.x+(x1-x0))+'px';
-        splat(x1,y0,10);burst(8);
-        /* 3) zurück zum Held, wieder mit Gesicht */
-        setTimeout(function(){
-          var hb2=hero.getBoundingClientRect(),to={x:hb2.left,y:hb2.top},cur={x:land.x+(x1-x0),y:land.y};
-          setTimeout(function(){j.classList.remove('back')},260);
-          jump(cur,to,640,1,hb2.width/Wd,function(){
-            j.remove();hero.classList.remove('away');perf=false;
-            act('hop',900);quip('Durchgestrichen.',2400);
-            var q=perfQ.splice(0);q.forEach(function(f){f()});
-          },70);
-        },350);
-      };
+    jump(from,land,820,s0,1,function(){
+      splat(xl+Wd*.5,ly+Hd,5);
+      /* 2) Er geht Schritt für Schritt über die Aufgabe, als wäre sie der Boden */
+      setTimeout(function(){
+        steps(0,xr-xl,6,300,function(q){if(q%2===0)splat(parseFloat(j.style.left)+Wd*.5+(xr-xl)*q/6,ly+Hd,2)},function(){
+          /* 3) Am rechten Ende: Pinselschwanz senkt sich, Schritt für Schritt von rechts nach links durchstreichen */
+          setTimeout(function(){
+            var n=8,ms=300,y0=c.top+c.height*.5,xa=c.right-c.width*.05,xb=c.left+c.width*.05,pts=[];
+            for(var i=0;i<=16;i++){var t=i/16;pts.push((xa+(xb-xa)*t).toFixed(1)+' '+(y0+Math.sin(t*8)*c.height*.04-t*c.height*.04).toFixed(1))}
+            var prof=[{t:0,p:0}];
+            for(var q=0;q<n;q++){var f0=q/n*.9,f1=q===n-1?1:(q+1)/n*.9;
+              prof.push({t:(q+.12)/n,p:f0});prof.push({t:(q+.78)/n,p:f1});prof.push({t:(q+1)/n,p:f1})}
+            prof[prof.length-1].t=1;
+            splat(xa,y0,8);
+            inkPath('M'+pts.join(' L'),Math.max(9,c.height*.17),0,n*ms,1400,null,prof);
+            steps(0,-(xr-xl),n,ms,function(q){tick();if(q%2===1)splat(xa+(xb-xa)*(q/n*.9),y0,3)},function(){
+              splat(xb,y0,10);burst(8);
+              /* 4) zurück zum Held, wieder mit Gesicht */
+              setTimeout(function(){
+                var hb2=hero.getBoundingClientRect(),to={x:hb2.left,y:hb2.top},cur={x:xl,y:ly};
+                setTimeout(function(){j.classList.remove('back')},300);
+                jump(cur,to,780,1,hb2.width/Wd,function(){
+                  j.remove();hero.classList.remove('away');perf=false;
+                  act('hop',900);quip('Durchgestrichen.',2400);
+                  var qf=perfQ.splice(0);qf.forEach(function(f){f()});
+                },90);
+              },380);
+            });
+          },320);
+        });
+      },160);
     },110);
     return true;
   }
