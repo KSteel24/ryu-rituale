@@ -361,6 +361,14 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
 @keyframes pemb{0%,100%{opacity:.55;scale:.8}50%{opacity:1;scale:1.25}}
 #focus .psm{transform:scale(1.2) translate(3.5%,3%)}
 @media (prefers-reduced-motion:reduce){.psm i,.psm b{animation:none}}
+
+.r-pose.ghost{animation:none!important;transition:opacity .2s ease-out;pointer-events:none}
+.ryu.posed .r-pose.ghost{opacity:1}.ryu.posed .r-pose.ghost.out{opacity:0}
+@keyframes sway{0%,100%{rotate:-.5deg}50%{rotate:.6deg}}
+.ryu.posed .r-pose{animation:breathe 5.6s ease-in-out infinite,sway 7.3s ease-in-out infinite}
+#focus .ryu.posed .r-pose{animation-duration:6.4s,8.2s}
+.ryu.posed .r-pose[data-n=meditation_loop]{animation:none!important}
+@media (prefers-reduced-motion:reduce){.ryu.posed .r-pose,.r-pose.ghost{animation:none!important;transition:none}}
 </style>
 </head>
 <body>
@@ -926,7 +934,7 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
   function isHero(r){return !r.closest('.peek')}
   function layers(r,im,n){var L=r._L;if(!L){L=r._L=[];var ref=im;[['pb','body'],['pt','tail'],['ph','head'],['pa','halo']].forEach(function(c){var e=document.createElement('img');e.className='r-pose pp '+c[0];e.alt='';e.decoding='async';e.src='poses/med_'+c[1]+'.webp';ref.parentNode.insertBefore(e,ref.nextSibling);ref=e;L.push(e)})}r.classList.add('lay')}
   function smoke(r,im){if(r._S)return;var e=document.createElement('span');e.className='psm';e.innerHTML='<i></i><i></i><i></i><i></i><b></b>';im.parentNode.appendChild(e);r._S=e}
-  function showPose(r,n){var im=r.querySelector('.r-pose');if(!im)return;if(im.getAttribute('data-n')!==n){im.src='poses/'+n+'.webp';im.setAttribute('data-n',n)}if(n==='meditation')layers(r,im,n);else r.classList.remove('lay');r.classList.toggle('pipepose',n==='pipe');if(n==='pipe')smoke(r,im);r.classList.add('posed')}
+  function showPose(r,n){var im=r.querySelector('.r-pose');if(!im)return;if(im.getAttribute('data-n')!==n){var pv=im.getAttribute('data-n');if(pv&&r.classList.contains('posed')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){var gh=im.cloneNode(false);gh.className='r-pose ghost';gh.removeAttribute('id');gh.setAttribute('data-n','g');im.parentNode.appendChild(gh);requestAnimationFrame(function(){requestAnimationFrame(function(){gh.classList.add('out')})});setTimeout(function(){if(gh.parentNode)gh.parentNode.removeChild(gh)},300);var ss=sps(r);if(!ss.air){ss.sq=-.07;ss.vq=0;spStart()}}im.src='poses/'+n+'.webp';im.setAttribute('data-n',n)}if(n==='meditation')layers(r,im,n);else r.classList.remove('lay');r.classList.toggle('pipepose',n==='pipe');if(n==='pipe')smoke(r,im);r.classList.add('posed')}
   function applyMood(r){if(camT.get(r))return;var p=POSES[r.getAttribute('data-mood')];if(p)showPose(r,p);else r.classList.remove('posed')}
   function cameoSeq(st){ryus.filter(isHero).forEach(function(r){if(r.offsetParent===null)return;clearTimeout(camT.get(r));var t=0,last;st.forEach(function(s,i){setTimeout(function(){showPose(r,s[0]);if(i===1)spJump(r,12,1)},t);t+=s[1]});last=setTimeout(function(){camT.set(r,0);applyMood(r)},t);camT.set(r,last)})}
   function cameo(n,ms){ryus.filter(isHero).forEach(function(r){if(r.offsetParent===null)return;clearTimeout(camT.get(r));showPose(r,n);spJump(r,8,0);camT.set(r,setTimeout(function(){camT.set(r,0);applyMood(r)},ms))})}
