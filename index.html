@@ -1553,7 +1553,7 @@ html .stage .bubble{left:12px!important;right:12px!important;top:0!important;max
     inkPath('M'+pts.join(' L'),Math.max(9,c.height*.17),500,520,1300);
     setTimeout(function(){splat(x1,y0,10);burst(8)},1000);
   }
-  function paintEnso(){
+  function paintEnso(){return;
     var r=visibleRyu();if(!r)return;var b=r.getBoundingClientRect(),cx=b.left+b.width*.04,cy=b.top+b.height*.3,R=Math.max(26,b.width*.12);
     swish(1200);
     var a0=-1.2,pts=[];for(var i=0;i<=40;i++){var a=a0+i/40*5.5,rr=R*(1+.05*Math.sin(i/6));pts.push((cx+Math.cos(a)*rr).toFixed(1)+' '+(cy+Math.sin(a)*rr).toFixed(1))}
