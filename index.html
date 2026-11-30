@@ -392,7 +392,33 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
 @keyframes tl{0%,100%{transform:scale(1.2) translate(13.9cqw,-16.7cqw) rotate(-3deg) translate(-13.9cqw,16.7cqw)}50%{transform:scale(1.2) translate(13.9cqw,-16.7cqw) rotate(3.5deg) translate(-13.9cqw,16.7cqw)}}
 @keyframes ha{0%,100%{transform:scale(1.2) translate(0,-.5cqw) rotate(-1.2deg)}50%{transform:scale(1.2) translate(0,1cqw) rotate(1.3deg)}}
 @media (prefers-reduced-motion:reduce){.ryu.live.posed .r-pose.lv{animation:none!important}}
-.r-pose.rvc{animation:none!important;will-change:auto;transform:scale(1.2)!important;transform-origin:50% 100%;object-fit:fill}.ryu.live.posed .r-pose.rvc{display:block}
+.r-pose.rig{display:none;animation:none!important;transform:scale(1.2);transform-origin:50% 100%;will-change:auto}
+.ryu.live.posed .r-pose.rig{display:block;animation:none!important;will-change:transform}
+.rig,.rig .g-body,.rig .g-head{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.rig .rg{position:absolute;display:block;max-width:none;user-select:none;-webkit-user-drag:none;filter:none!important;will-change:transform}
+.rig .g-body{transform-origin:50% 98%;animation:rgb 4.6s ease-in-out infinite}
+.rig .g-head{transform-origin:38.6% 64%;animation:rgh 6.2s ease-in-out infinite}
+.rig .tail{animation:rgt 3.6s ease-in-out infinite}
+.rig .arml{animation:rga 4.6s ease-in-out infinite}
+.rig .armr{animation:rga 4.6s ease-in-out -2.3s infinite reverse}
+.rig .halo{animation:rgo 3.2s ease-in-out infinite}
+.rig .eyes{transform-origin:50% 50%;transition:transform .07s}
+.ryu.bl .rig .eyes{transform:scaleY(.08)}
+.rig .f_froh,.rig .f_trau,.rig .f_ueb,.rig .f_wue,.rig .spark,.rig .drop{opacity:0;transition:opacity .14s}
+.rig[data-fx] .brow,.rig[data-fx] .eyes,.rig[data-fx] .mouth{opacity:0}
+.rig[data-fx=froh] .f_froh,.rig[data-fx=trau] .f_trau,.rig[data-fx=ueb] .f_ueb,.rig[data-fx=wue] .f_wue{opacity:1}
+.rig[data-fx=froh] .spark{opacity:1;animation:rgs 1.3s ease-out}
+.rig[data-fx=trau] .drop{opacity:1;animation:rgd 1.4s ease-in}
+.rig.wv .armr{animation:rgw .5s ease-in-out 4}
+@keyframes rgb{0%,100%{transform:scale(1,1)}50%{transform:scale(1.004,1.014)}}
+@keyframes rgh{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(1.6deg) translateY(.5%)}}
+@keyframes rgt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(5deg)}}
+@keyframes rga{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+@keyframes rgo{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-1.4%) rotate(1.5deg)}}
+@keyframes rgw{0%,100%{transform:rotate(-35deg)}50%{transform:rotate(10deg)}}
+@keyframes rgs{0%{transform:scale(.4) translateY(8%)}60%{transform:scale(1.1)}100%{transform:scale(1) translateY(-4%)}}
+@keyframes rgd{0%{transform:translateY(-10%)}100%{transform:translateY(25%);opacity:0}}
+@media (prefers-reduced-motion:reduce){.rig *,.rig{animation:none!important}}
 </style>
 </head>
 <body>
@@ -497,7 +523,6 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="vendor/rive.js"></script>
 <script>
 (function(){
   var LS='ryu-rituale-v2';
@@ -962,11 +987,21 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
   function showPose(r,n){var im=r.querySelector('.r-pose');if(!im)return;if(im.getAttribute('data-n')!==n){var pv=im.getAttribute('data-n');if(pv&&r.classList.contains('posed')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){var gh=im.cloneNode(false);gh.className='r-pose ghost';gh.removeAttribute('id');gh.setAttribute('data-n','g');im.parentNode.appendChild(gh);requestAnimationFrame(function(){requestAnimationFrame(function(){gh.classList.add('out')})});setTimeout(function(){if(gh.parentNode)gh.parentNode.removeChild(gh)},300);var ss=sps(r);if(!ss.air){ss.sq=-.07;ss.vq=0;spStart()}}im.src='poses/'+(n==='live'?'n_a_idle':n)+'.webp';im.setAttribute('data-n',n)}if(n==='live')liveLayers(r,im);else r.classList.remove('live');if(n==='meditation')layers(r,im,n);else r.classList.remove('lay');r.classList.toggle('pipepose',n==='pipe');if(n==='pipe')smoke(r,im);r.classList.add('posed')}
   
   var LVN=[['lb','body'],['lt','tail'],['lh','head'],['lhb','headb'],['la','halo']];
-  function liveLayers(r,im){if(window.rive&&!window._rvBad){riveLive(r,im);return}liveLayersOld(r,im)}
-  var _rvBuf=null,_rvP=null;
-  function rvBuffer(){if(!_rvP){rive.RuntimeLoader.setWasmUrl('vendor/rive.wasm');_rvP=fetch('vendor/ryu.riv').then(function(x){return x.arrayBuffer()}).then(function(b){_rvBuf=b;return b})}return _rvP}
-  function riveLive(r,im){if(r._rv||r._rvPending){r.classList.add('live');if(r._rvC)r._rvC.style.display='';return}r._rvPending=1;r.classList.add('live');rvBuffer().then(function(buf){var c=document.createElement('canvas');c.className='r-pose lv rvc';c.width=810;c.height=945;im.parentNode.insertBefore(c,im.nextSibling);r._rvC=c;r._rv=new rive.Rive({buffer:buf,canvas:c,autoplay:true,layout:new rive.Layout({fit:rive.Fit.Contain,alignment:rive.Alignment.BottomCenter}),onLoad:function(){r._rv.resizeDrawingSurfaceToCanvas()},onLoaderror:function(){window._rvBad=1;if(c.parentNode)c.parentNode.removeChild(c);r._rv=null;r._rvC=null;liveLayersOld(r,im)}})}).catch(function(){window._rvBad=1;r._rvPending=0;liveLayersOld(r,im)})}
-  setInterval(function(){ryus.forEach(function(r){if(!r._rv)return;var on=r.classList.contains('live')&&r.offsetParent&&!document.hidden;if(on&&r._rv.isPaused)r._rv.play();else if(!on&&!r._rv.isPaused)r._rv.pause()})},1000);
+  function liveLayers(r,im){rigLive(r,im)}
+  var RGM={"tail":{"l":49.704,"t":73.968,"w":41.296,"h":23.333},"torso":{"l":19.333,"t":62.54,"w":45.926,"h":36.19},"arml":{"l":8.963,"t":65.079,"w":24.815,"h":18.889},"armr":{"l":37.852,"t":65.079,"w":24.815,"h":18.889},"head":{"l":16.37,"t":33.968,"w":48.889,"h":35.079},"brow":{"l":27.63,"t":51.238,"w":17.407,"h":2.222},"eyes":{"l":27.63,"t":53.473,"w":17.407,"h":7.302},"mouth":{"l":27.63,"t":60.787,"w":17.407,"h":3.016},"f_froh":{"l":27.63,"t":50.476,"w":17.407,"h":16.19},"f_trau":{"l":27.63,"t":51.238,"w":18.148,"h":11.905},"f_ueb":{"l":27.63,"t":51.238,"w":16.852,"h":16.032},"f_wue":{"l":27.63,"t":51.238,"w":17.778,"h":10.0},"halo":{"l":28.222,"t":26.984,"w":23.333,"h":7.778},"spark":{"l":53.407,"t":32.698,"w":15.185,"h":12.381},"drop":{"l":52.667,"t":41.587,"w":8.333,"h":12.381}};
+  function rigLive(r,im){if(r._rig){r.classList.add('live');return}
+    function mk(n,cls,org){var m=RGM[n],e=document.createElement('img');e.className='rg '+(cls||n);e.alt='';e.decoding='async';e.draggable=false;e.src='rig/'+n+'.webp';e.style.cssText='left:'+m.l+'%;top:'+m.t+'%;width:'+m.w+'%;height:'+m.h+'%'+(org?';transform-origin:'+org:'');return e}
+    var root=document.createElement('div');root.className='r-pose lv rig';root.setAttribute('aria-hidden','true');
+    var body=document.createElement('div');body.className='g-body';
+    body.appendChild(mk('tail','tail','4% 14%'));body.appendChild(mk('torso','torso'));body.appendChild(mk('arml','arml','88% 12%'));body.appendChild(mk('armr','armr','12% 12%'));
+    var hg=document.createElement('div');hg.className='g-head';
+    ['head','brow','eyes','mouth','f_froh','f_trau','f_ueb','f_wue','spark','drop'].forEach(function(n){hg.appendChild(mk(n,n))});
+    body.appendChild(hg);body.appendChild(mk('halo','halo'));root.appendChild(body);
+    im.parentNode.insertBefore(root,im.nextSibling);r._rig=root;r.classList.add('live')}
+  function rigFx(r,k,ms){var g=r._rig;if(!g)return;g.setAttribute('data-fx',k);clearTimeout(g._fxT);g._fxT=setTimeout(function(){g.removeAttribute('data-fx')},ms||1400)}
+  function rigWave(r){var g=r._rig;if(!g)return;g.classList.add('wv');setTimeout(function(){g.classList.remove('wv')},2000)}
+  function rigLoop(){ryus.forEach(function(r){if(!r._rig||!r.classList.contains('live')||!r.offsetParent||document.hidden)return;var x=Math.random();if(x<.5)rigFx(r,Math.random()<.78?'froh':'ueb',1300);else if(x<.7)rigWave(r)});setTimeout(rigLoop,7000+Math.random()*6000)}
+  setTimeout(rigLoop,6000);
   function liveLayersOld(r,im){if(!r._V){r._V=[];var ref=im;LVN.forEach(function(c){var e=document.createElement('img');e.className='r-pose lv '+c[0];e.alt='';e.decoding='async';e.src='poses/lv_'+c[1]+'.webp';ref.parentNode.insertBefore(e,ref.nextSibling);ref=e;r._V.push(e)});}r.classList.add('live')}
   
   function liveBlink(){ryus.forEach(function(r){if(!r.classList.contains('live')||!r.offsetParent||document.hidden)return;r.classList.add('bl');setTimeout(function(){r.classList.remove('bl')},130)});setTimeout(liveBlink,2200+Math.random()*3800)}
