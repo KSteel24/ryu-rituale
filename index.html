@@ -604,7 +604,12 @@ h1{color:var(--washi);letter-spacing:.01em}
 .spot .ryu-wrap{z-index:2}
 .spot .floor{display:none}
 .bubble{background:var(--washi)!important;color:var(--sumi)!important;border:1.5px solid rgba(232,184,74,.7)!important;box-shadow:0 8px 24px rgba(0,0,0,.5)!important}
-.bubble::after{border-left-color:var(--washi)!important}
+html .stage .bubble::after{display:block!important;content:"";position:absolute;left:auto!important;right:46px!important;top:auto!important;bottom:-10px!important;margin:0!important;width:0;height:0;border:9px solid transparent!important;border-top:11px solid var(--washi)!important;border-bottom:0!important}
+html .stage .bubble{left:12px!important;right:12px!important;top:0!important;max-width:none!important;text-align:center;border-radius:22px!important;padding:10px 16px!important;font-size:14px!important}
+.spot::before{top:56%!important;height:80%!important}
+.spot .enso{top:56%!important;height:90%!important}
+.enso .ef{filter:none!important;stroke-width:2.2}
+.ask{margin-top:-6px!important}
 /* Frage-Karte bleibt Washi-Streifen */
 .ask{box-shadow:0 18px 40px -12px rgba(0,0,0,.7),0 0 0 1px rgba(232,184,74,.35)}
 .ask-b .go{background:var(--sumi);color:var(--washi);border-color:var(--sumi)}
