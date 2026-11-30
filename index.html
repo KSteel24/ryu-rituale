@@ -392,6 +392,7 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
 @keyframes tl{0%,100%{transform:scale(1.2) translate(13.9cqw,-16.7cqw) rotate(-3deg) translate(-13.9cqw,16.7cqw)}50%{transform:scale(1.2) translate(13.9cqw,-16.7cqw) rotate(3.5deg) translate(-13.9cqw,16.7cqw)}}
 @keyframes ha{0%,100%{transform:scale(1.2) translate(0,-.5cqw) rotate(-1.2deg)}50%{transform:scale(1.2) translate(0,1cqw) rotate(1.3deg)}}
 @media (prefers-reduced-motion:reduce){.ryu.live.posed .r-pose.lv{animation:none!important}}
+.r-pose.rvc{animation:none!important;will-change:auto;transform:scale(1.2)!important;transform-origin:50% 100%;object-fit:fill}.ryu.live.posed .r-pose.rvc{display:block}
 </style>
 </head>
 <body>
@@ -496,6 +497,7 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="vendor/rive.js"></script>
 <script>
 (function(){
   var LS='ryu-rituale-v2';
@@ -960,7 +962,12 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
   function showPose(r,n){var im=r.querySelector('.r-pose');if(!im)return;if(im.getAttribute('data-n')!==n){var pv=im.getAttribute('data-n');if(pv&&r.classList.contains('posed')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){var gh=im.cloneNode(false);gh.className='r-pose ghost';gh.removeAttribute('id');gh.setAttribute('data-n','g');im.parentNode.appendChild(gh);requestAnimationFrame(function(){requestAnimationFrame(function(){gh.classList.add('out')})});setTimeout(function(){if(gh.parentNode)gh.parentNode.removeChild(gh)},300);var ss=sps(r);if(!ss.air){ss.sq=-.07;ss.vq=0;spStart()}}im.src='poses/'+(n==='live'?'n_a_idle':n)+'.webp';im.setAttribute('data-n',n)}if(n==='live')liveLayers(r,im);else r.classList.remove('live');if(n==='meditation')layers(r,im,n);else r.classList.remove('lay');r.classList.toggle('pipepose',n==='pipe');if(n==='pipe')smoke(r,im);r.classList.add('posed')}
   
   var LVN=[['lb','body'],['lt','tail'],['lh','head'],['lhb','headb'],['la','halo']];
-  function liveLayers(r,im){if(!r._V){r._V=[];var ref=im;LVN.forEach(function(c){var e=document.createElement('img');e.className='r-pose lv '+c[0];e.alt='';e.decoding='async';e.src='poses/lv_'+c[1]+'.webp';ref.parentNode.insertBefore(e,ref.nextSibling);ref=e;r._V.push(e)});}r.classList.add('live')}
+  function liveLayers(r,im){if(window.rive&&!window._rvBad){riveLive(r,im);return}liveLayersOld(r,im)}
+  var _rvBuf=null,_rvP=null;
+  function rvBuffer(){if(!_rvP){rive.RuntimeLoader.setWasmUrl('vendor/rive.wasm');_rvP=fetch('vendor/ryu.riv').then(function(x){return x.arrayBuffer()}).then(function(b){_rvBuf=b;return b})}return _rvP}
+  function riveLive(r,im){if(r._rv||r._rvPending){r.classList.add('live');if(r._rvC)r._rvC.style.display='';return}r._rvPending=1;r.classList.add('live');rvBuffer().then(function(buf){var c=document.createElement('canvas');c.className='r-pose lv rvc';c.width=810;c.height=945;im.parentNode.insertBefore(c,im.nextSibling);r._rvC=c;r._rv=new rive.Rive({buffer:buf,canvas:c,autoplay:true,layout:new rive.Layout({fit:rive.Fit.Contain,alignment:rive.Alignment.BottomCenter}),onLoad:function(){r._rv.resizeDrawingSurfaceToCanvas()},onLoaderror:function(){window._rvBad=1;if(c.parentNode)c.parentNode.removeChild(c);r._rv=null;r._rvC=null;liveLayersOld(r,im)}})}).catch(function(){window._rvBad=1;r._rvPending=0;liveLayersOld(r,im)})}
+  setInterval(function(){ryus.forEach(function(r){if(!r._rv)return;var on=r.classList.contains('live')&&r.offsetParent&&!document.hidden;if(on&&r._rv.isPaused)r._rv.play();else if(!on&&!r._rv.isPaused)r._rv.pause()})},1000);
+  function liveLayersOld(r,im){if(!r._V){r._V=[];var ref=im;LVN.forEach(function(c){var e=document.createElement('img');e.className='r-pose lv '+c[0];e.alt='';e.decoding='async';e.src='poses/lv_'+c[1]+'.webp';ref.parentNode.insertBefore(e,ref.nextSibling);ref=e;r._V.push(e)});}r.classList.add('live')}
   
   function liveBlink(){ryus.forEach(function(r){if(!r.classList.contains('live')||!r.offsetParent||document.hidden)return;r.classList.add('bl');setTimeout(function(){r.classList.remove('bl')},130)});setTimeout(liveBlink,2200+Math.random()*3800)}
   setTimeout(liveBlink,3000);
