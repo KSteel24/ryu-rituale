@@ -894,7 +894,7 @@ html .stage .bubble{left:12px!important;right:12px!important;top:0!important;max
     var total=state.habits.length,done=doneToday().length;
     $('#progTxt').textContent=total?done+' von '+total+' erledigt':'Noch keine Rituale';
     $('#barFill').style.width=(total?Math.round(done/total*100):0)+'%';
-    (function(){var f=$('#ensoF'),k=$('#hk2'),pc=total?done/total:0;if(f)f.style.strokeDashoffset=String(100-Math.max(2,Math.round(pc*94)));if(k)k.classList.toggle('on',total>0&&done>=total)})();
+    (function(){var f=$('#ensoF'),k=$('#hk2'),pc=total?done/total:0;if(f)f.style.strokeDashoffset=String(total>0&&done>=total?0:100-Math.max(2,Math.round(pc*94)));if(k)k.classList.toggle('on',total>0&&done>=total)})();
     var s=streak();
     $('#streak').innerHTML=ICON.brush+'<span>'+(s>0?s+(s===1?' Tag':' Tage')+' Serie':'Serie startet heute')+'</span>';
     $('#editBtn').textContent=editMode?'Fertig':'Bearbeiten';
