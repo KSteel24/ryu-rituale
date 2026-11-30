@@ -424,11 +424,24 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
 @keyframes rgwh{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
 .rig .brow{translate:calc(var(--px,0)*.3cqw) calc(var(--py,0)*.2cqw)}
 .ryu.bl .rig .ew,.ryu.bl .rig .pu{opacity:0}.ryu.bl .rig .blink{opacity:1}
-.rig .f_froh,.rig .f_trau,.rig .f_ueb,.rig .f_wue,.rig .spark,.rig .drop{opacity:0;transition:opacity .12s}
+.rig [class*=x_]{opacity:0;transition:opacity .1s}
 .rig[data-fx] .brow,.rig[data-fx] .ew,.rig[data-fx] .pu,.rig[data-fx] .blink,.rig[data-fx] .mouth{opacity:0}
-.rig[data-fx=froh] .f_froh,.rig[data-fx=trau] .f_trau,.rig[data-fx=ueb] .f_ueb,.rig[data-fx=wue] .f_wue{opacity:1}
-.rig[data-fx=froh] .spark{opacity:1;animation:rgs 1.3s ease-out}
-.rig[data-fx=trau] .drop{opacity:1;animation:rgd 1.4s ease-in infinite}
+.rig[data-fx=neutral] .x_neutral{opacity:1}
+.rig[data-fx=laugh] .x_laugh{opacity:1}
+.rig[data-fx=proud] .x_proud{opacity:1}
+.rig[data-fx=wink] .x_wink{opacity:1}
+.rig[data-fx=think] .x_think{opacity:1}
+.rig[data-fx=shock] .x_shock{opacity:1}
+.rig[data-fx=conf] .x_conf{opacity:1}
+.rig[data-fx=sleepy] .x_sleepy{opacity:1}
+.rig[data-fx=yawn] .x_yawn{opacity:1}
+.rig[data-fx=sad] .x_sad{opacity:1}
+.rig[data-fx=cry] .x_cry{opacity:1}
+.rig[data-fx=angry] .x_angry{opacity:1}
+.rig[data-fx=annoyed] .x_annoyed{opacity:1}
+.rig[data-fx=embar] .x_embar{opacity:1}
+.rig[data-fx=tongue] .x_tongue{opacity:1}
+.rig[data-fx=focus] .x_focus{opacity:1}
 .rig.k-wave .armr{animation:rgw .42s ease-in-out infinite}
 .rig.k-wave .g-head{animation:rgtilt 1.6s ease-in-out infinite}
 .rig.k-up .arml{animation:rgul .22s ease-in-out infinite alternate}
@@ -1042,26 +1055,27 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
   
   var LVN=[['lb','body'],['lt','tail'],['lh','head'],['lhb','headb'],['la','halo']];
   function liveLayers(r,im){rigLive(r,im)}
-  var RGM={"tail":{"l":49.704,"t":73.968,"w":41.296,"h":23.333},"arml":{"l":8.963,"t":65.079,"w":24.815,"h":18.889},"armr":{"l":37.852,"t":65.079,"w":24.815,"h":18.889},"head":{"l":16.37,"t":33.968,"w":48.889,"h":35.079},"brow":{"l":27.63,"t":51.238,"w":17.407,"h":2.222},"mouth":{"l":27.63,"t":60.787,"w":17.407,"h":3.016},"f_froh":{"l":27.63,"t":50.476,"w":17.407,"h":16.19},"f_trau":{"l":27.63,"t":51.238,"w":18.148,"h":11.905},"f_ueb":{"l":27.63,"t":51.238,"w":16.852,"h":16.032},"f_wue":{"l":27.63,"t":51.238,"w":17.778,"h":10.0},"halo":{"l":28.222,"t":26.984,"w":23.333,"h":7.778},"spark":{"l":53.407,"t":32.698,"w":15.185,"h":12.381},"drop":{"l":52.667,"t":41.587,"w":8.333,"h":12.381},"torso":{"l":19.333,"t":62.54,"w":45.926,"h":36.19},"footl":{"l":22.593,"t":88.571,"w":13.148,"h":10.794},"footr":{"l":41.556,"t":90.73,"w":13.333,"h":10.635},"ew_l":{"l":27.63,"t":54.083,"w":5.556,"h":6.032},"ew_r":{"l":37.822,"t":53.676,"w":7.407,"h":6.032},"pu_l":{"l":29.007,"t":55.67,"w":3.333,"h":2.857},"pu_r":{"l":39.911,"t":55.162,"w":3.333,"h":2.857},"blink":{"l":27.867,"t":56.825,"w":17.407,"h":1.746},"m_o":{"l":37.348,"t":59.975,"w":4.259,"h":4.444},"m_wide":{"l":33.319,"t":60.99,"w":11.852,"h":2.857},"m_fv":{"l":35.689,"t":62.006,"w":7.778,"h":1.587},"m_open":{"l":33.556,"t":61.803,"w":11.852,"h":4.444}};
+  var RGM={"tail":{"l":49.704,"t":73.968,"w":41.296,"h":23.333},"arml":{"l":8.963,"t":65.079,"w":24.815,"h":18.889},"armr":{"l":37.852,"t":65.079,"w":24.815,"h":18.889},"head":{"l":16.37,"t":33.968,"w":48.889,"h":35.079},"brow":{"l":27.63,"t":51.238,"w":17.407,"h":2.222},"mouth":{"l":27.63,"t":60.787,"w":17.407,"h":3.016},"halo":{"l":28.222,"t":26.984,"w":23.333,"h":7.778},"spark":{"l":53.407,"t":32.698,"w":15.185,"h":12.381},"drop":{"l":52.667,"t":41.587,"w":8.333,"h":12.381},"torso":{"l":19.333,"t":62.54,"w":45.926,"h":36.19},"footl":{"l":22.593,"t":88.571,"w":13.148,"h":10.794},"footr":{"l":41.556,"t":90.73,"w":13.333,"h":10.635},"ew_l":{"l":27.63,"t":54.083,"w":5.556,"h":6.032},"ew_r":{"l":37.822,"t":53.676,"w":7.407,"h":6.032},"pu_l":{"l":29.007,"t":55.67,"w":3.333,"h":2.857},"pu_r":{"l":39.911,"t":55.162,"w":3.333,"h":2.857},"blink":{"l":27.867,"t":56.825,"w":17.407,"h":1.746},"m_o":{"l":37.348,"t":59.975,"w":4.259,"h":4.444},"m_wide":{"l":33.319,"t":60.99,"w":11.852,"h":2.857},"m_fv":{"l":35.689,"t":62.006,"w":7.778,"h":1.587},"m_open":{"l":33.556,"t":61.803,"w":11.852,"h":4.444},"x_neutral":{"l":11.479,"t":25.12,"w":57.593,"h":44.286},"x_laugh":{"l":11.479,"t":25.12,"w":57.593,"h":44.286},"x_proud":{"l":11.479,"t":25.12,"w":57.593,"h":44.286},"x_wink":{"l":11.479,"t":25.12,"w":57.593,"h":44.286},"x_think":{"l":11.479,"t":25.12,"w":57.593,"h":44.286},"x_shock":{"l":11.479,"t":25.12,"w":57.593,"h":44.286},"x_conf":{"l":11.479,"t":25.12,"w":57.593,"h":44.286},"x_sleepy":{"l":11.479,"t":25.12,"w":57.593,"h":44.286},"x_yawn":{"l":11.479,"t":25.12,"w":57.593,"h":44.286},"x_sad":{"l":11.479,"t":25.12,"w":57.593,"h":44.286},"x_cry":{"l":11.479,"t":25.12,"w":57.593,"h":44.286},"x_angry":{"l":11.479,"t":25.12,"w":57.593,"h":44.286},"x_annoyed":{"l":11.479,"t":25.12,"w":57.593,"h":44.286},"x_embar":{"l":11.479,"t":25.12,"w":57.593,"h":44.286},"x_tongue":{"l":11.479,"t":25.12,"w":57.593,"h":44.286},"x_focus":{"l":11.479,"t":25.12,"w":57.593,"h":44.286}};
   function rigLive(r,im){if(r._rig){r.classList.add('live');return}
     function mk(n,cls,org){var m=RGM[n],e=document.createElement('img');e.className='rg '+(cls||n);e.alt='';e.decoding='async';e.draggable=false;e.src='rig/'+n+'.webp';e.style.cssText='left:'+m.l+'%;top:'+m.t+'%;width:'+m.w+'%;height:'+m.h+'%'+(org?';transform-origin:'+org:'');return e}
     var root=document.createElement('div');root.className='r-pose lv rig';root.setAttribute('aria-hidden','true');
     var body=document.createElement('div');body.className='g-body';
     body.appendChild(mk('tail','tail','4% 14%'));body.appendChild(mk('torso','torso'));body.appendChild(mk('footl','footl','50% 6%'));body.appendChild(mk('footr','footr','50% 6%'));body.appendChild(mk('arml','arml','88% 12%'));body.appendChild(mk('armr','armr','12% 12%'));
     var hg=document.createElement('div');hg.className='g-head';
-    [['head','head'],['brow','brow'],['ew_l','ew'],['ew_r','ew'],['pu_l','pu'],['pu_r','pu'],['blink','blink'],['mouth','mouth'],['m_o','m_o'],['m_wide','m_wide'],['m_fv','m_fv'],['m_open','m_open'],['f_froh','f_froh'],['f_trau','f_trau'],['f_ueb','f_ueb'],['f_wue','f_wue'],['spark','spark'],['drop','drop']].forEach(function(c){hg.appendChild(mk(c[0],c[1]))});
+    [['head','head'],['brow','brow'],['ew_l','ew'],['ew_r','ew'],['pu_l','pu'],['pu_r','pu'],['blink','blink'],['mouth','mouth'],['m_o','m_o'],['m_wide','m_wide'],['m_fv','m_fv'],['m_open','m_open'],].concat(XK.map(function(k){return['x_'+k,'x_'+k]})).forEach(function(c){hg.appendChild(mk(c[0],c[1]))});
     body.appendChild(hg);body.appendChild(mk('halo','halo'));root.appendChild(body);
     im.parentNode.insertBefore(root,im.nextSibling);r._rig=root;r.classList.add('live')}
-  function rigMF(g){if(g._mf)g.setAttribute('data-fx',g._mf);else g.removeAttribute('data-fx')}
-  function rigFx(r,k,ms){var g=r._rig;if(!g)return;g.setAttribute('data-fx',k);clearTimeout(g._fxT);g._fxT=setTimeout(function(){rigMF(g)},ms||1400)}
+  var XK=['neutral','laugh','proud','wink','think','shock','conf','sleepy','yawn','sad','cry','angry','annoyed','embar','tongue','focus'],FXA={froh:'laugh',trau:'sad',ueb:'shock',wue:'angry'};
+  function rigMF(g){if(g._mf)g.setAttribute('data-fx',FXA[g._mf]||g._mf);else g.removeAttribute('data-fx')}
+  function rigFx(r,k,ms){var g=r._rig;if(!g)return;g.setAttribute('data-fx',FXA[k]||k);clearTimeout(g._fxT);g._fxT=setTimeout(function(){rigMF(g)},ms||1400)}
   function rigK(r,k,ms){var g=r._rig;if(!g)return;if(g._k)g.classList.remove('k-'+g._k);g._k=k;if(k)g.classList.add('k-'+k);clearTimeout(g._kT);if(k&&ms)g._kT=setTimeout(function(){g.classList.remove('k-'+k);if(g._k===k)g._k=null;rigMood(r)},ms)}
   function rigMood(r){var g=r._rig;if(!g)return;var m=r.getAttribute('data-mood');g._mf=(m==='cheer'||m==='proud'||m==='happy')?'froh':(m==='sad'?'trau':'');if(!g._fxT||g._mf!==g._pm)rigMF(g);g._pm=g._mf;if(!g._k){if(m==='sleepy')rigK(r,'sleepy',0)}else if(g._k==='sleepy'&&m!=='sleepy'){g.classList.remove('k-sleepy');g._k=null}}
-  var KMAP={happy:['pump','froh'],proud:['pump','froh'],cheering:['cheer','froh'],waving:['wave','froh'],surprised:['up','ueb'],n_b_goodjob:['pump','froh'],n_b_applause:['pump','froh'],n_b_yes:['nod','froh'],n_b_keepup:['pump','froh'],n_a_wink:['tilt','froh'],n_b_cheers:['cheer','froh'],n_b_finish:['cheer','froh'],n_b_crouch:['crouch',''],n_b_jumpv:['cheer','froh'],landing:['calm',''],n_a_shrug1:['shrug',''],n_a_shrug2:['shrug',''],n_b_waiting:['tilt',''],n_b_stillwait:['tilt',''],n_b_why:['shrug','ueb'],n_b_whatsthat:['tilt','ueb'],n_a_playful:['pump','froh'],n_b_uhoh:['sad','trau'],n_b_sad:['sad','trau'],n_b_sigh:['sad','trau'],n_b_droop:['sad','trau'],pipe:['calm',''],reading:['calm',''],thinking:['tilt',''],calm:['calm',''],bowing:['bow',''],painting:['pump','froh'],sleepy:['sleepy','']};
+  var KMAP={happy:['pump','froh'],proud:['pump','proud'],cheering:['cheer','froh'],waving:['wave','froh'],surprised:['up','ueb'],n_b_goodjob:['pump','proud'],n_b_applause:['pump','froh'],n_b_yes:['nod','froh'],n_b_keepup:['pump','froh'],n_a_wink:['tilt','wink'],n_b_cheers:['cheer','froh'],n_b_finish:['cheer','froh'],n_b_crouch:['crouch',''],n_b_jumpv:['cheer','froh'],landing:['calm',''],n_a_shrug1:['shrug','conf'],n_a_shrug2:['shrug',''],n_b_waiting:['tilt','annoyed'],n_b_stillwait:['tilt','annoyed'],n_b_why:['shrug','think'],n_b_whatsthat:['tilt','ueb'],n_a_playful:['pump','tongue'],n_b_uhoh:['sad','embar'],n_b_sad:['sad','cry'],n_b_sigh:['sad','sad'],n_b_droop:['sad','trau'],pipe:['calm',''],reading:['calm','focus'],thinking:['tilt','think'],calm:['calm',''],bowing:['bow',''],painting:['pump','focus'],sleepy:['sleepy','sleepy']};
   function rigPlay(r,n,ms){var m=KMAP[n];if(!m||!r._rig)return false;rigK(r,m[0],ms);if(m[1])rigFx(r,m[1],Math.min(ms||1500,2600));else{var g=r._rig;clearTimeout(g._fxT);rigMF(g)}return true}
   function rigWave(r){rigPlay(r,'waving',2100)}
   function rigLoop(){ryus.forEach(function(r){if(!r._rig||!r.classList.contains('live')||!r.offsetParent||document.hidden||r._rig._k||Date.now()-lastAct<4000)return;var x=Math.random();
-      if(x<.22)rigPlay(r,pick(['n_a_wink','n_b_waiting','thinking']),1700);
-      else if(x<.40)rigFx(r,Math.random()<.8?'froh':'ueb',1400);
+      if(x<.22)rigPlay(r,pick(['n_a_wink','n_b_waiting','thinking','n_a_playful','n_a_shrug1']),1700);
+      else if(x<.40)rigFx(r,pick(['laugh','laugh','proud','shock','tongue','yawn','conf']),1400);
       else if(x<.52)rigPlay(r,'waving',2100);
       else if(x<.64)rigPlay(r,'n_a_shrug1',1500);
       else if(x<.76)rigPlay(r,'happy',1500);
