@@ -1312,7 +1312,7 @@ html .stage .bubble{left:12px!important;right:12px!important;top:0!important;max
   /* ===== Ryu Neo: Pose-Player ===== */
   var NEO=(function(){
     var W=720,H=840,GY=800,SC=1.7,IMG={},ready=0,cur=null,clip=null,t0=0,idleT=0,raf=0;
-    var IDS=[1,2,3,4,5,6,7,8,9,10,11,12,'n1','n2','n3','n4','n5','n6','n7','n8','n9','n10','n11','n12','f1','f2','f3','f4','f5','f6','f7','f8','f9','f10','f11','f12','h1','h2','h3','h4','h5','h6','h7','h8','h9','h10','h11','h12','w1','w2','w3','w4','w5','w6','w7','w8','w9','w10','w11','w12'];
+    var IDS=[1,2,3,4,5,6,7,8,9,10,11,12,'n1','n2','n3','n4','n5','n6','n7','n8','n9','n10','n11','n12','f1','f2','f3','f4','f5','f6','f7','f8','f9','f10','f11','f12','h1','h2','h3','h4','h5','h6','h7','h8','h9','h10','h11','h12','w1','w2','w3','w4','w5','w6','w7','w8','w9','w10','w11','w12','j1','j2','j3','j4','j5','j6','j7','j8','j9','j10','j11','j12'];
     var CLIPS={
       ruhe:{loop:1,s:[[2000,'f1',0,0],[140,'f2',0,0],[1400,'f1',0,0],[1500,'f5',0,0],[1600,'f1',0,0],[130,'f2',0,0],[110,'f1',0,0],[130,'f2',0,0],[1500,'f9',0,0],[1400,'f1',0,0],[1300,'f3',0,0],[1500,'f1',0,0],[130,'f2',0,0],[1300,'f4',0,0],[1500,'f1',0,0]]},
       anfeuern:{s:[[600,'f1',0,0],[300,2,0,0],[300,3,45,0],[300,2,0,0],[300,4,45,0],[300,2,0,0],[300,3,50,0],[300,4,50,0],[350,2,0,0],[500,'f1',0,0]]},
@@ -1335,7 +1335,7 @@ html .stage .bubble{left:12px!important;right:12px!important;top:0!important;max
       staunen:{s:[[250,'f1',0,0],[220,'n9',38,0],[1000,'n9',0,0],[350,'f1',0,0]]},
       lachen:{s:[[300,'f1',0,0],[1600,'n10',0,3],[300,'f1',0,0]]},
       zeigen:{s:[[300,'f1',0,0],[1500,'n11',0,0],[300,'f1',0,0]]},
-      huepf:{s:[[408,'h1',0,0,1],[221,'h2',0,0,.97],[374,'h3',0,0,.94],[187,'h4',14,0,1.03],[204,'h5',42,0,1.03],[442,'h6',78,0,1.02],[221,'h7',44,0,1.0],[255,'h10',0,0,.93],[187,'h4',14,0,1.03],[204,'h5',42,0,1.03],[459,'h6',80,0,1.02],[221,'h7',44,0,1.0],[289,'h10',0,0,.93],[561,'h1',0,0,1]]},
+      huepf:{blend:40,s:[[320,'j1',0,0,1],[180,'j2',0,0,1],[280,'j3',0,0,0.95],[130,'j4',12,0,1],[150,'j5',45,0,1],[320,'j6',85,0,1],[190,'j7',78,0,1],[160,'j8',30,0,1],[140,'j9',0,0,1],[220,'j10',0,0,0.94],[150,'j4',14,0,1.03],[160,'j5',45,0,1],[330,'j6',88,0,1],[200,'j7',78,0,1],[170,'j8',30,0,1],[150,'j9',0,0,1],[240,'j10',0,0,0.94],[180,'j11',4,0,1],[420,'j12',0,0,1]]},
       daumen:{s:[[300,'f1',0,0],[1500,'n12',0,0],[300,'f1',0,0]]}
     };
     function ease(x){x=Math.min(1,Math.max(0,x));return .5-.5*Math.cos(Math.PI*x)}
@@ -1388,7 +1388,7 @@ html .stage .bubble{left:12px!important;right:12px!important;top:0!important;max
       var q=qAt(c,t),w=Math.max(.55,1-lift/420),im=IMG[g.p],iw=im.naturalWidth*SC/Math.sqrt(q),ih=im.naturalHeight*SC*q;
       CVS.forEach(function(o){if(o.cv.offsetParent===null)return;var ctx=o.ctx;ctx.clearRect(0,0,W,H);
         ctx.save();ctx.globalAlpha=.22*w;ctx.fillStyle='#14121F';ctx.beginPath();ctx.ellipse(W/2,GY+8,125*w,14,0,0,Math.PI*2);ctx.fill();ctx.restore();
-        groundDraw(ctx,ddt,c.name==='laufen'&&t>250&&t<c.T-330);dustDraw(ctx);ctx.drawImage(im,W/2-iw/2+dx,GY-ih-lift,iw,ih)});
+        groundDraw(ctx,ddt,c.name==='laufen'&&t>250&&t<c.T-330);dustDraw(ctx);if(c.blend&&gi>0&&t-g.a<c.blend){var pg=IMG[c.seg[gi-1].p],al=1-(t-g.a)/c.blend;ctx.save();ctx.globalAlpha=al;ctx.drawImage(pg,W/2-pg.naturalWidth*SC/Math.sqrt(q)/2+dx,GY-pg.naturalHeight*SC*q-lift,pg.naturalWidth*SC/Math.sqrt(q),pg.naturalHeight*SC*q);ctx.restore();ctx.globalAlpha=1-al*.55}ctx.drawImage(im,W/2-iw/2+dx,GY-ih-lift,iw,ih);ctx.globalAlpha=1});
     }
     function loop(now){raf=requestAnimationFrame(loop);if(document.hidden)return;draw(now||performance.now())}
     function setZen(on){zen=!!on;zenT=0;zenLast=0;if(ZI){ZI.style.display=on?'block':'none';if(on){ZI.setAttribute('data-s',ZLOOP);ZI.src=ZLOOP}else{ZI.removeAttribute('src');ZI.removeAttribute('data-s')}}if(!on)play('ruhe')}
