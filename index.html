@@ -402,11 +402,30 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
 .rig .arml{animation:rga 3.9s ease-in-out infinite;rotate:calc(var(--al,0)*1deg)}
 .rig .armr{animation:rga 3.9s ease-in-out -1.9s infinite reverse;rotate:calc(var(--al,0)*-1deg)}
 .rig .halo{animation:rgo 2.6s ease-in-out infinite}
-.rig .eyes{transform-origin:50% 50%;transition:transform .07s;translate:calc(var(--px,0)*.5cqw) calc(var(--py,0)*.4cqw)}
+.rig .pu{translate:calc(var(--px,0)*.28cqw) calc(var(--py,0)*.24cqw);transition:translate .08s linear}
+.rig .ew{translate:calc(var(--px,0)*.07cqw) calc(var(--py,0)*.06cqw)}
+.rig .blink,.rig .m_o,.rig .m_wide,.rig .m_fv,.rig .m_open{opacity:0}
+.rig[data-vis] .mouth{opacity:0}
+.rig[data-vis=o] .m_o,.rig[data-vis=wide] .m_wide,.rig[data-vis=fv] .m_fv,.rig[data-vis=open] .m_open{opacity:1}
+.rig[data-fx] .m_o,.rig[data-fx] .m_wide,.rig[data-fx] .m_fv,.rig[data-fx] .m_open{opacity:0!important}
+.r-pose.rig{scale:var(--fl,1) 1;translate:calc(var(--wx,0)*1cqw) 0;transition:translate var(--wd,1.2s) linear}
+.rig.k-walk .g-body{animation:rgwb .46s ease-in-out infinite}
+.rig.k-walk .footl{animation:rgfl .92s ease-in-out infinite}
+.rig.k-walk .footr{animation:rgfl .92s ease-in-out -.46s infinite}
+.rig.k-walk .arml{animation:rgsw .92s ease-in-out infinite}
+.rig.k-walk .armr{animation:rgsw .92s ease-in-out -.46s infinite}
+.rig.k-walk .g-head{animation:rgwh .46s ease-in-out infinite}
+.rig.k-walk .tail{animation:rgt 1s ease-in-out infinite}
+.rig.k-strike .tail{opacity:0}
+.rig.k-strike .g-head{animation:none;transform:rotate(-7deg) translateY(.6%)}
+@keyframes rgwb{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.1%)}}
+@keyframes rgfl{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translate(0,-9%) rotate(-8deg)}50%{transform:translateY(0)}}
+@keyframes rgsw{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
+@keyframes rgwh{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
 .rig .brow{translate:calc(var(--px,0)*.3cqw) calc(var(--py,0)*.2cqw)}
-.ryu.bl .rig .eyes{transform:scaleY(.07)}
+.ryu.bl .rig .ew,.ryu.bl .rig .pu{opacity:0}.ryu.bl .rig .blink{opacity:1}
 .rig .f_froh,.rig .f_trau,.rig .f_ueb,.rig .f_wue,.rig .spark,.rig .drop{opacity:0;transition:opacity .12s}
-.rig[data-fx] .brow,.rig[data-fx] .eyes,.rig[data-fx] .mouth{opacity:0}
+.rig[data-fx] .brow,.rig[data-fx] .ew,.rig[data-fx] .pu,.rig[data-fx] .blink,.rig[data-fx] .mouth{opacity:0}
 .rig[data-fx=froh] .f_froh,.rig[data-fx=trau] .f_trau,.rig[data-fx=ueb] .f_ueb,.rig[data-fx=wue] .f_wue{opacity:1}
 .rig[data-fx=froh] .spark{opacity:1;animation:rgs 1.3s ease-out}
 .rig[data-fx=trau] .drop{opacity:1;animation:rgd 1.4s ease-in infinite}
@@ -433,7 +452,7 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
 .rig.k-calm .g-head{animation:rgh 7s ease-in-out infinite}
 .rig.k-bow .g-head{animation:none;transform:rotate(10deg) translateY(2.4%)}
 .rig.k-bow .g-body{animation:none;transform:scale(1,.97) rotate(1.5deg)}
-.rig.k-sleepy .eyes{transform:scaleY(.16)}
+.rig.k-sleepy .ew,.rig.k-sleepy .pu{opacity:0}.rig.k-sleepy .blink{opacity:1}
 .rig.k-sleepy .g-head{animation:rgsl 4.2s ease-in-out infinite}
 .rig.k-sleepy .g-body{animation:rgb 6s ease-in-out infinite}
 @keyframes rgb{0%,100%{transform:scale(1,1)}50%{transform:scale(1.006,1.024)}}
@@ -1023,14 +1042,14 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
   
   var LVN=[['lb','body'],['lt','tail'],['lh','head'],['lhb','headb'],['la','halo']];
   function liveLayers(r,im){rigLive(r,im)}
-  var RGM={"tail":{"l":49.704,"t":73.968,"w":41.296,"h":23.333},"torso":{"l":19.333,"t":62.54,"w":45.926,"h":36.19},"arml":{"l":8.963,"t":65.079,"w":24.815,"h":18.889},"armr":{"l":37.852,"t":65.079,"w":24.815,"h":18.889},"head":{"l":16.37,"t":33.968,"w":48.889,"h":35.079},"brow":{"l":27.63,"t":51.238,"w":17.407,"h":2.222},"eyes":{"l":27.63,"t":53.473,"w":17.407,"h":7.302},"mouth":{"l":27.63,"t":60.787,"w":17.407,"h":3.016},"f_froh":{"l":27.63,"t":50.476,"w":17.407,"h":16.19},"f_trau":{"l":27.63,"t":51.238,"w":18.148,"h":11.905},"f_ueb":{"l":27.63,"t":51.238,"w":16.852,"h":16.032},"f_wue":{"l":27.63,"t":51.238,"w":17.778,"h":10.0},"halo":{"l":28.222,"t":26.984,"w":23.333,"h":7.778},"spark":{"l":53.407,"t":32.698,"w":15.185,"h":12.381},"drop":{"l":52.667,"t":41.587,"w":8.333,"h":12.381}};
+  var RGM={"tail":{"l":49.704,"t":73.968,"w":41.296,"h":23.333},"arml":{"l":8.963,"t":65.079,"w":24.815,"h":18.889},"armr":{"l":37.852,"t":65.079,"w":24.815,"h":18.889},"head":{"l":16.37,"t":33.968,"w":48.889,"h":35.079},"brow":{"l":27.63,"t":51.238,"w":17.407,"h":2.222},"mouth":{"l":27.63,"t":60.787,"w":17.407,"h":3.016},"f_froh":{"l":27.63,"t":50.476,"w":17.407,"h":16.19},"f_trau":{"l":27.63,"t":51.238,"w":18.148,"h":11.905},"f_ueb":{"l":27.63,"t":51.238,"w":16.852,"h":16.032},"f_wue":{"l":27.63,"t":51.238,"w":17.778,"h":10.0},"halo":{"l":28.222,"t":26.984,"w":23.333,"h":7.778},"spark":{"l":53.407,"t":32.698,"w":15.185,"h":12.381},"drop":{"l":52.667,"t":41.587,"w":8.333,"h":12.381},"torso":{"l":19.333,"t":62.54,"w":45.926,"h":36.19},"footl":{"l":22.593,"t":88.571,"w":13.148,"h":10.794},"footr":{"l":41.556,"t":90.73,"w":13.333,"h":10.635},"ew_l":{"l":27.63,"t":54.083,"w":5.556,"h":6.032},"ew_r":{"l":37.822,"t":53.676,"w":7.407,"h":6.032},"pu_l":{"l":29.007,"t":55.67,"w":3.333,"h":2.857},"pu_r":{"l":39.911,"t":55.162,"w":3.333,"h":2.857},"blink":{"l":27.867,"t":56.825,"w":17.407,"h":1.746},"m_o":{"l":37.348,"t":59.975,"w":4.259,"h":4.444},"m_wide":{"l":33.319,"t":60.99,"w":11.852,"h":2.857},"m_fv":{"l":35.689,"t":62.006,"w":7.778,"h":1.587},"m_open":{"l":33.556,"t":61.803,"w":11.852,"h":4.444}};
   function rigLive(r,im){if(r._rig){r.classList.add('live');return}
     function mk(n,cls,org){var m=RGM[n],e=document.createElement('img');e.className='rg '+(cls||n);e.alt='';e.decoding='async';e.draggable=false;e.src='rig/'+n+'.webp';e.style.cssText='left:'+m.l+'%;top:'+m.t+'%;width:'+m.w+'%;height:'+m.h+'%'+(org?';transform-origin:'+org:'');return e}
     var root=document.createElement('div');root.className='r-pose lv rig';root.setAttribute('aria-hidden','true');
     var body=document.createElement('div');body.className='g-body';
-    body.appendChild(mk('tail','tail','4% 14%'));body.appendChild(mk('torso','torso'));body.appendChild(mk('arml','arml','88% 12%'));body.appendChild(mk('armr','armr','12% 12%'));
+    body.appendChild(mk('tail','tail','4% 14%'));body.appendChild(mk('torso','torso'));body.appendChild(mk('footl','footl','50% 6%'));body.appendChild(mk('footr','footr','50% 6%'));body.appendChild(mk('arml','arml','88% 12%'));body.appendChild(mk('armr','armr','12% 12%'));
     var hg=document.createElement('div');hg.className='g-head';
-    ['head','brow','eyes','mouth','f_froh','f_trau','f_ueb','f_wue','spark','drop'].forEach(function(n){hg.appendChild(mk(n,n))});
+    [['head','head'],['brow','brow'],['ew_l','ew'],['ew_r','ew'],['pu_l','pu'],['pu_r','pu'],['blink','blink'],['mouth','mouth'],['m_o','m_o'],['m_wide','m_wide'],['m_fv','m_fv'],['m_open','m_open'],['f_froh','f_froh'],['f_trau','f_trau'],['f_ueb','f_ueb'],['f_wue','f_wue'],['spark','spark'],['drop','drop']].forEach(function(c){hg.appendChild(mk(c[0],c[1]))});
     body.appendChild(hg);body.appendChild(mk('halo','halo'));root.appendChild(body);
     im.parentNode.insertBefore(root,im.nextSibling);r._rig=root;r.classList.add('live')}
   function rigMF(g){if(g._mf)g.setAttribute('data-fx',g._mf);else g.removeAttribute('data-fx')}
@@ -1046,9 +1065,35 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
       else if(x<.52)rigPlay(r,'waving',2100);
       else if(x<.64)rigPlay(r,'n_a_shrug1',1500);
       else if(x<.76)rigPlay(r,'happy',1500);
-      else if(x<.88){rigPlay(r,'n_b_yes',900);spJump(r,7,0)}
-      else spSquish(r)});setTimeout(rigLoop,3200+Math.random()*3800)}
+      else if(x<.84){rigPlay(r,'n_b_yes',900);spJump(r,7,0)}
+      else if(x<.94)rigWalk(r);else spSquish(r)});setTimeout(rigLoop,3200+Math.random()*3800)}
   setTimeout(rigLoop,4000);
+
+  function rigWalkTo(r,x,ms){var g=r._rig;if(!g||!g.classList)return;var cur=parseFloat(g.style.getPropertyValue('--wx'))||0;g.style.setProperty('--fl',x<cur?-1:1);g.style.setProperty('--wd',ms+'ms');g.style.setProperty('--wx',x);rigK(r,'walk',ms);setTimeout(function(){g.style.setProperty('--fl',1)},ms)}
+  function rigWalk(r){var d=Math.random()<.5?-1:1;rigWalkTo(r,d*11,1500);setTimeout(function(){rigWalkTo(r,-d*8,2400)},3300);setTimeout(function(){rigWalkTo(r,0,1500)},6400)}
+  var VIS=['o','wide','fv','open','wide','',''];
+  setInterval(function(){ryus.forEach(function(r){var g=r._rig;if(!g)return;if(r.classList.contains('talk')&&!g.hasAttribute('data-fx')){var v=pick(VIS);if(v)g.setAttribute('data-vis',v);else g.removeAttribute('data-vis')}else if(g.hasAttribute('data-vis'))g.removeAttribute('data-vis')})},120);
+  function rigStrike(card){
+    var r=visibleRyu();if(!r||!r._rig||!r.classList.contains('live')||!card)return;
+    var g=r._rig,tail=g.querySelector('.tail'),tb=tail.getBoundingClientRect(),P0={x:tb.left+tb.width*.06,y:tb.top+tb.height*.2};
+    var c=card.getBoundingClientRect(),y0=c.top+c.height*.5,xb=c.right-c.width*.17,xa=c.left+c.width*.05,H=c.height;
+    var NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.setAttribute('style','position:fixed;left:0;top:0;width:100%;height:100%;z-index:9998;pointer-events:none;overflow:visible');
+    var p1=document.createElementNS(NS,'path'),p2=document.createElementNS(NS,'path');
+    [[p1,'#14121F',16],[p2,'#2b2825',7]].forEach(function(a){a[0].setAttribute('fill','none');a[0].setAttribute('stroke',a[1]);a[0].setAttribute('stroke-width',a[2]);a[0].setAttribute('stroke-linecap','round');sv.appendChild(a[0])});
+    var bi=document.createElement('img');bi.src='rig/brush.webp';bi.alt='';bi.style.cssText='position:fixed;left:0;top:0;width:36px;height:52px;z-index:9999;pointer-events:none;transform-origin:50% 100%;will-change:transform';
+    document.body.appendChild(sv);document.body.appendChild(bi);rigK(r,'strike',1900);
+    var T=1500,t0=performance.now();
+    function ease(u){return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2}
+    (function f(now){var t=Math.min(1,(now-t0)/T),B;
+      var cr=card.getBoundingClientRect();var dy=cr.top-c.top,dx=cr.left-c.left;
+      if(t<.22){var u=ease(t/.22);B={x:P0.x+(xb+dx-P0.x)*u,y:P0.y+(y0+dy-P0.y)*u-Math.sin(u*Math.PI)*70}}
+      else if(t<.62){var u=ease((t-.22)/.4);B={x:xb+dx+(xa-xb)*u,y:y0+dy+Math.sin(u*9)*H*.04-u*H*.05}}
+      else{var u=ease((t-.62)/.38);var E={x:xa+dx,y:y0+dy-H*.05};B={x:E.x+(P0.x-E.x)*u,y:E.y+(P0.y-E.y)*u-Math.sin(u*Math.PI)*60}}
+      var C={x:(P0.x+B.x)/2,y:(P0.y+B.y)/2+(t<.62?46:46*(1-(t-.62)/.38)+10)};
+      var d='M'+P0.x.toFixed(1)+' '+P0.y.toFixed(1)+' Q'+C.x.toFixed(1)+' '+C.y.toFixed(1)+' '+B.x.toFixed(1)+' '+B.y.toFixed(1);p1.setAttribute('d',d);p2.setAttribute('d',d);
+      var ang=Math.atan2(B.y-C.y,B.x-C.x)*180/Math.PI+90;bi.style.transform='translate('+(B.x-18).toFixed(1)+'px,'+(B.y-52).toFixed(1)+'px) rotate('+ang.toFixed(1)+'deg)';
+      if(t<1)requestAnimationFrame(f);else{sv.remove();bi.remove()}})(t0);
+  }
   function rigCelebrate(r){rigK(r,'crouch',0);rigFx(r,'froh',2600);setTimeout(function(){rigK(r,'cheer',1500);spJump(r,15,1)},190);setTimeout(function(){rigK(r,'pump',1300)},1750)}
   function liveLayersOld(r,im){if(!r._V){r._V=[];var ref=im;LVN.forEach(function(c){var e=document.createElement('img');e.className='r-pose lv '+c[0];e.alt='';e.decoding='async';e.src='poses/lv_'+c[1]+'.webp';ref.parentNode.insertBefore(e,ref.nextSibling);ref=e;r._V.push(e)});}r.classList.add('live')}
   
@@ -1225,7 +1270,7 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
     document.body.appendChild(cv);return cv;
   }
   function quickStrike(card){
-    var c=card.getBoundingClientRect();lookAt(card);cameo('painting',2000);swish(900);
+    var c=card.getBoundingClientRect();lookAt(card);cameo('painting',2000);swish(900);rigStrike(card);
     var y0=c.top+c.height*.5,xa=c.left+c.width*.05,xb=c.right-c.width*.17,T=Math.max(10,c.height*.145);
     setTimeout(function(){
       splat(xb,y0,3);
