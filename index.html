@@ -396,28 +396,63 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
 .ryu.live.posed .r-pose.rig{display:block;animation:none!important;will-change:transform}
 .rig,.rig .g-body,.rig .g-head{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .rig .rg{position:absolute;display:block;max-width:none;user-select:none;-webkit-user-drag:none;filter:none!important;will-change:transform}
-.rig .g-body{transform-origin:50% 98%;animation:rgb 4.6s ease-in-out infinite}
-.rig .g-head{transform-origin:38.6% 64%;animation:rgh 6.2s ease-in-out infinite}
-.rig .tail{animation:rgt 3.6s ease-in-out infinite}
-.rig .arml{animation:rga 4.6s ease-in-out infinite}
-.rig .armr{animation:rga 4.6s ease-in-out -2.3s infinite reverse}
-.rig .halo{animation:rgo 3.2s ease-in-out infinite}
-.rig .eyes{transform-origin:50% 50%;transition:transform .07s}
-.ryu.bl .rig .eyes{transform:scaleY(.08)}
-.rig .f_froh,.rig .f_trau,.rig .f_ueb,.rig .f_wue,.rig .spark,.rig .drop{opacity:0;transition:opacity .14s}
+.rig .g-body{transform-origin:50% 98%;animation:rgb 3.8s ease-in-out infinite}
+.rig .g-head{transform-origin:38.6% 64%;animation:rgh 5.2s ease-in-out infinite;translate:calc(var(--hx,0)*.3cqw) calc(var(--hy,0)*.25cqw);rotate:calc((var(--hr,0) + var(--hl,0))*1deg);transition:translate .18s ease-out,rotate .12s linear}
+.rig .tail{animation:rgt 2.9s ease-in-out infinite;rotate:calc(var(--tl,0)*1deg)}
+.rig .arml{animation:rga 3.9s ease-in-out infinite;rotate:calc(var(--al,0)*1deg)}
+.rig .armr{animation:rga 3.9s ease-in-out -1.9s infinite reverse;rotate:calc(var(--al,0)*-1deg)}
+.rig .halo{animation:rgo 2.6s ease-in-out infinite}
+.rig .eyes{transform-origin:50% 50%;transition:transform .07s;translate:calc(var(--px,0)*.5cqw) calc(var(--py,0)*.4cqw)}
+.rig .brow{translate:calc(var(--px,0)*.3cqw) calc(var(--py,0)*.2cqw)}
+.ryu.bl .rig .eyes{transform:scaleY(.07)}
+.rig .f_froh,.rig .f_trau,.rig .f_ueb,.rig .f_wue,.rig .spark,.rig .drop{opacity:0;transition:opacity .12s}
 .rig[data-fx] .brow,.rig[data-fx] .eyes,.rig[data-fx] .mouth{opacity:0}
 .rig[data-fx=froh] .f_froh,.rig[data-fx=trau] .f_trau,.rig[data-fx=ueb] .f_ueb,.rig[data-fx=wue] .f_wue{opacity:1}
 .rig[data-fx=froh] .spark{opacity:1;animation:rgs 1.3s ease-out}
-.rig[data-fx=trau] .drop{opacity:1;animation:rgd 1.4s ease-in}
-.rig.wv .armr{animation:rgw .5s ease-in-out 4}
-@keyframes rgb{0%,100%{transform:scale(1,1)}50%{transform:scale(1.004,1.014)}}
-@keyframes rgh{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(1.6deg) translateY(.5%)}}
-@keyframes rgt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(5deg)}}
-@keyframes rga{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
-@keyframes rgo{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-1.4%) rotate(1.5deg)}}
-@keyframes rgw{0%,100%{transform:rotate(-35deg)}50%{transform:rotate(10deg)}}
+.rig[data-fx=trau] .drop{opacity:1;animation:rgd 1.4s ease-in infinite}
+.rig.k-wave .armr{animation:rgw .42s ease-in-out infinite}
+.rig.k-wave .g-head{animation:rgtilt 1.6s ease-in-out infinite}
+.rig.k-up .arml{animation:rgul .22s ease-in-out infinite alternate}
+.rig.k-up .armr{animation:rgur .22s ease-in-out infinite alternate}
+.rig.k-cheer .arml{animation:rgul .16s ease-in-out infinite alternate}
+.rig.k-cheer .armr{animation:rgur .16s ease-in-out infinite alternate}
+.rig.k-cheer .g-head{animation:rgcheer .32s ease-in-out infinite alternate}
+.rig.k-cheer .tail{animation:rgt .35s ease-in-out infinite}
+.rig.k-pump .arml{animation:rgpl .4s ease-in-out infinite alternate}
+.rig.k-pump .armr{animation:rgpr .4s ease-in-out infinite alternate}
+.rig.k-pump .g-head{animation:rgnod .4s ease-in-out infinite alternate}
+.rig.k-nod .g-head{animation:rgnod .3s ease-in-out 3}
+.rig.k-tilt .g-head{animation:none;transform:rotate(-9deg) translateY(.4%)}
+.rig.k-shrug .arml{animation:none;transform:rotate(28deg) translateY(-2%)}
+.rig.k-shrug .armr{animation:none;transform:rotate(-28deg) translateY(-2%)}
+.rig.k-shrug .g-head{animation:none;transform:rotate(7deg) translateY(.6%)}
+.rig.k-sad .g-head{animation:none;transform:rotate(6deg) translateY(2.2%)}
+.rig.k-sad .arml,.rig.k-sad .armr{animation:none;transform:rotate(-10deg)}
+.rig.k-sad .g-body{animation:rgsad 2.4s ease-in-out infinite}
+.rig.k-crouch .g-body{animation:none;transform:scale(1.05,.86)}
+.rig.k-calm .g-head{animation:rgh 7s ease-in-out infinite}
+.rig.k-bow .g-head{animation:none;transform:rotate(10deg) translateY(2.4%)}
+.rig.k-bow .g-body{animation:none;transform:scale(1,.97) rotate(1.5deg)}
+.rig.k-sleepy .eyes{transform:scaleY(.16)}
+.rig.k-sleepy .g-head{animation:rgsl 4.2s ease-in-out infinite}
+.rig.k-sleepy .g-body{animation:rgb 6s ease-in-out infinite}
+@keyframes rgb{0%,100%{transform:scale(1,1)}50%{transform:scale(1.006,1.024)}}
+@keyframes rgh{0%,100%{transform:rotate(-2.2deg) translateY(0)}50%{transform:rotate(2.6deg) translateY(.8%)}}
+@keyframes rgt{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+@keyframes rga{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes rgo{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-2%) rotate(2.5deg)}}
+@keyframes rgw{0%,100%{transform:rotate(-45deg)}50%{transform:rotate(-95deg)}}
+@keyframes rgtilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(3deg)}}
+@keyframes rgul{from{transform:rotate(105deg)}to{transform:rotate(128deg)}}
+@keyframes rgur{from{transform:rotate(-105deg)}to{transform:rotate(-128deg)}}
+@keyframes rgpl{from{transform:rotate(25deg)}to{transform:rotate(105deg)}}
+@keyframes rgpr{from{transform:rotate(-105deg)}to{transform:rotate(-25deg)}}
+@keyframes rgcheer{from{transform:rotate(-6deg) translateY(-1%)}to{transform:rotate(6deg) translateY(.4%)}}
+@keyframes rgnod{from{transform:rotate(-1deg) translateY(-.4%)}to{transform:rotate(1deg) translateY(1.6%)}}
+@keyframes rgsad{0%,100%{transform:scale(1,.99)}50%{transform:scale(1.004,.97)}}
+@keyframes rgsl{0%,100%{transform:rotate(3deg) translateY(1.2%)}50%{transform:rotate(7deg) translateY(2.4%)}}
 @keyframes rgs{0%{transform:scale(.4) translateY(8%)}60%{transform:scale(1.1)}100%{transform:scale(1) translateY(-4%)}}
-@keyframes rgd{0%{transform:translateY(-10%)}100%{transform:translateY(25%);opacity:0}}
+@keyframes rgd{0%{transform:translateY(-10%);opacity:1}100%{transform:translateY(25%);opacity:0}}
 @media (prefers-reduced-motion:reduce){.rig *,.rig{animation:none!important}}
 </style>
 </head>
@@ -980,7 +1015,7 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
   function spLean(dx){var r=visibleRyu();if(!r)return;sps(r).lnT=dx*4;spStart()}
   act=function(name,ms){_act(name,ms);if(name==='hop'||name==='hello')ryus.forEach(function(r){spJump(r,name==='hop'?15:11,1)})};
   /* Posen aus dem Posenblatt: Stimmung und Auftritte wechseln das Bild, die Federphysik bewegt es wie das Rig */
-  var POSES={sleepy:'sleepy',proud:'proud',zen:'meditation_loop',cheer:'cheering'},camT=new WeakMap();
+  var POSES={zen:'meditation_loop'},camT=new WeakMap();
   function isHero(r){return !r.closest('.peek')}
   function layers(r,im,n){var L=r._L;if(!L){L=r._L=[];var ref=im;[['pb','body'],['pt','tail'],['ph','head'],['pa','halo']].forEach(function(c){var e=document.createElement('img');e.className='r-pose pp '+c[0];e.alt='';e.decoding='async';e.src='poses/med_'+c[1]+'.webp';ref.parentNode.insertBefore(e,ref.nextSibling);ref=e;L.push(e)})}r.classList.add('lay')}
   function smoke(r,im){if(r._S)return;var e=document.createElement('span');e.className='psm';e.innerHTML='<i></i><i></i><i></i><i></i><b></b>';im.parentNode.appendChild(e);r._S=e}
@@ -998,17 +1033,30 @@ h1,h2,h3,.h-big,.h-small,.date,.focus-name,.time,.phase,.cele h2,.cele .big,.ran
     ['head','brow','eyes','mouth','f_froh','f_trau','f_ueb','f_wue','spark','drop'].forEach(function(n){hg.appendChild(mk(n,n))});
     body.appendChild(hg);body.appendChild(mk('halo','halo'));root.appendChild(body);
     im.parentNode.insertBefore(root,im.nextSibling);r._rig=root;r.classList.add('live')}
-  function rigFx(r,k,ms){var g=r._rig;if(!g)return;g.setAttribute('data-fx',k);clearTimeout(g._fxT);g._fxT=setTimeout(function(){g.removeAttribute('data-fx')},ms||1400)}
-  function rigWave(r){var g=r._rig;if(!g)return;g.classList.add('wv');setTimeout(function(){g.classList.remove('wv')},2000)}
-  function rigLoop(){ryus.forEach(function(r){if(!r._rig||!r.classList.contains('live')||!r.offsetParent||document.hidden)return;var x=Math.random();if(x<.5)rigFx(r,Math.random()<.78?'froh':'ueb',1300);else if(x<.7)rigWave(r)});setTimeout(rigLoop,7000+Math.random()*6000)}
-  setTimeout(rigLoop,6000);
+  function rigMF(g){if(g._mf)g.setAttribute('data-fx',g._mf);else g.removeAttribute('data-fx')}
+  function rigFx(r,k,ms){var g=r._rig;if(!g)return;g.setAttribute('data-fx',k);clearTimeout(g._fxT);g._fxT=setTimeout(function(){rigMF(g)},ms||1400)}
+  function rigK(r,k,ms){var g=r._rig;if(!g)return;if(g._k)g.classList.remove('k-'+g._k);g._k=k;if(k)g.classList.add('k-'+k);clearTimeout(g._kT);if(k&&ms)g._kT=setTimeout(function(){g.classList.remove('k-'+k);if(g._k===k)g._k=null;rigMood(r)},ms)}
+  function rigMood(r){var g=r._rig;if(!g)return;var m=r.getAttribute('data-mood');g._mf=(m==='cheer'||m==='proud'||m==='happy')?'froh':(m==='sad'?'trau':'');if(!g._fxT||g._mf!==g._pm)rigMF(g);g._pm=g._mf;if(!g._k){if(m==='sleepy')rigK(r,'sleepy',0)}else if(g._k==='sleepy'&&m!=='sleepy'){g.classList.remove('k-sleepy');g._k=null}}
+  var KMAP={happy:['pump','froh'],proud:['pump','froh'],cheering:['cheer','froh'],waving:['wave','froh'],surprised:['up','ueb'],n_b_goodjob:['pump','froh'],n_b_applause:['pump','froh'],n_b_yes:['nod','froh'],n_b_keepup:['pump','froh'],n_a_wink:['tilt','froh'],n_b_cheers:['cheer','froh'],n_b_finish:['cheer','froh'],n_b_crouch:['crouch',''],n_b_jumpv:['cheer','froh'],landing:['calm',''],n_a_shrug1:['shrug',''],n_a_shrug2:['shrug',''],n_b_waiting:['tilt',''],n_b_stillwait:['tilt',''],n_b_why:['shrug','ueb'],n_b_whatsthat:['tilt','ueb'],n_a_playful:['pump','froh'],n_b_uhoh:['sad','trau'],n_b_sad:['sad','trau'],n_b_sigh:['sad','trau'],n_b_droop:['sad','trau'],pipe:['calm',''],reading:['calm',''],thinking:['tilt',''],calm:['calm',''],bowing:['bow',''],painting:['pump','froh'],sleepy:['sleepy','']};
+  function rigPlay(r,n,ms){var m=KMAP[n];if(!m||!r._rig)return false;rigK(r,m[0],ms);if(m[1])rigFx(r,m[1],Math.min(ms||1500,2600));else{var g=r._rig;clearTimeout(g._fxT);rigMF(g)}return true}
+  function rigWave(r){rigPlay(r,'waving',2100)}
+  function rigLoop(){ryus.forEach(function(r){if(!r._rig||!r.classList.contains('live')||!r.offsetParent||document.hidden||r._rig._k||Date.now()-lastAct<4000)return;var x=Math.random();
+      if(x<.22)rigPlay(r,pick(['n_a_wink','n_b_waiting','thinking']),1700);
+      else if(x<.40)rigFx(r,Math.random()<.8?'froh':'ueb',1400);
+      else if(x<.52)rigPlay(r,'waving',2100);
+      else if(x<.64)rigPlay(r,'n_a_shrug1',1500);
+      else if(x<.76)rigPlay(r,'happy',1500);
+      else if(x<.88){rigPlay(r,'n_b_yes',900);spJump(r,7,0)}
+      else spSquish(r)});setTimeout(rigLoop,3200+Math.random()*3800)}
+  setTimeout(rigLoop,4000);
+  function rigCelebrate(r){rigK(r,'crouch',0);rigFx(r,'froh',2600);setTimeout(function(){rigK(r,'cheer',1500);spJump(r,15,1)},190);setTimeout(function(){rigK(r,'pump',1300)},1750)}
   function liveLayersOld(r,im){if(!r._V){r._V=[];var ref=im;LVN.forEach(function(c){var e=document.createElement('img');e.className='r-pose lv '+c[0];e.alt='';e.decoding='async';e.src='poses/lv_'+c[1]+'.webp';ref.parentNode.insertBefore(e,ref.nextSibling);ref=e;r._V.push(e)});}r.classList.add('live')}
   
   function liveBlink(){ryus.forEach(function(r){if(!r.classList.contains('live')||!r.offsetParent||document.hidden)return;r.classList.add('bl');setTimeout(function(){r.classList.remove('bl')},130)});setTimeout(liveBlink,2200+Math.random()*3800)}
   setTimeout(liveBlink,3000);
-  function applyMood(r){if(camT.get(r))return;var p=POSES[r.getAttribute('data-mood')];showPose(r,p||'live')}
-  function cameoSeq(st){ryus.filter(isHero).forEach(function(r){if(r.offsetParent===null)return;clearTimeout(camT.get(r));var t=0,last;st.forEach(function(s,i){setTimeout(function(){showPose(r,s[0]);if(i===1)spJump(r,12,1)},t);t+=s[1]});last=setTimeout(function(){camT.set(r,0);applyMood(r)},t);camT.set(r,last)})}
-  function cameo(n,ms){ryus.filter(isHero).forEach(function(r){if(r.offsetParent===null)return;clearTimeout(camT.get(r));showPose(r,n);spJump(r,8,0);camT.set(r,setTimeout(function(){camT.set(r,0);applyMood(r)},ms))})}
+  function applyMood(r){if(camT.get(r))return;var p=POSES[r.getAttribute('data-mood')];showPose(r,p||'live');if(!p)rigMood(r)}
+  function cameoSeq(st){ryus.filter(isHero).forEach(function(r){if(r.offsetParent===null)return;if(r._rig&&r.classList.contains('live')&&!camT.get(r)){rigCelebrate(r);return}clearTimeout(camT.get(r));var t=0,last;st.forEach(function(s,i){setTimeout(function(){showPose(r,s[0]);if(i===1)spJump(r,12,1)},t);t+=s[1]});last=setTimeout(function(){camT.set(r,0);applyMood(r)},t);camT.set(r,last)})}
+  function cameo(n,ms){ryus.filter(isHero).forEach(function(r){if(r.offsetParent===null)return;if(r._rig&&r.classList.contains('live')&&!camT.get(r)&&KMAP[n]){rigPlay(r,n,ms);if(!/^(n_b_waiting|n_b_stillwait|calm|pipe|reading|thinking|bowing)$/.test(n))spJump(r,8,0);return}clearTimeout(camT.get(r));showPose(r,n);spJump(r,8,0);camT.set(r,setTimeout(function(){camT.set(r,0);applyMood(r)},ms))})}
   if(window.MutationObserver){var mo=new MutationObserver(function(ms){ms.forEach(function(m){applyMood(m.target)})});ryus.filter(isHero).forEach(function(r){mo.observe(r,{attributes:true,attributeFilter:['data-mood']});applyMood(r)})}
   setTimeout(function(){['happy','waving','surprised','painting','cheering','pipe','reading','thinking','calm','bowing','sleepy','proud','meditation','landing','n_a_idle','lv_body','lv_tail','lv_head','lv_headb','lv_halo','n_b_uhoh','n_b_sad','n_b_sigh','n_b_crouch','n_b_jumpv','n_b_cheers','n_b_finish','n_b_goodjob','n_b_applause','n_b_yes','n_b_keepup','n_a_wink','n_a_wink','n_b_waiting','n_b_stillwait','n_b_why','n_b_whatsthat','n_a_shrug1','n_a_playful'].forEach(function(n){var i=new Image();i.src='poses/'+n+'.webp'})},2500);
   setInterval(function(){if(document.hidden||asleep||perf||Date.now()-lastPtr<8000||Date.now()-lastAct<8000)return;if(tab!=='home')return;cameo(pick(['pipe','pipe','reading','thinking','calm','bowing','waving','n_a_wink','n_b_waiting','n_b_stillwait','n_b_why','n_b_whatsthat','n_a_shrug1','n_a_playful']),8000)},30000);
