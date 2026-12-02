@@ -290,6 +290,10 @@ h2{font-weight:900;font-size:22px;margin:0}
 .rank{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .rank .ryu-big{position:relative;display:block;width:min(70%,280px);padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent}
 .rank .ryu-big .disc{left:6%;right:6%;bottom:4%}
+.backup{margin-top:28px;display:flex;flex-direction:column;gap:10px}
+.backup p{margin:0;font-size:14px;color:var(--washi2)}
+.backup .row{display:flex;gap:10px}
+.backup .row .btn{flex:1}
 .rank h2{font-family:var(--display);font-weight:800;font-size:28px}
 .rank p{margin:0;color:var(--ink-soft)}
 .rank .bar{width:100%;max-width:280px;height:10px}
@@ -675,6 +679,15 @@ html .stage .bubble{left:12px!important;right:12px!important;top:0!important;max
       <p id="rankTxt"></p>
       <div class="bar" role="img" id="rankBarBox" aria-label="Fortschritt zum nächsten Rang"><i id="rankBar"></i></div>
     </div>
+    <div class="backup" id="backup">
+      <h2>Sicherung</h2>
+      <p id="bkInfo">Deine Daten liegen nur auf diesem Gerät. Sichere sie regelmäßig als Datei.</p>
+      <div class="row">
+        <button type="button" class="btn ghost" id="bkExport">Exportieren</button>
+        <button type="button" class="btn ghost" id="bkImport">Importieren</button>
+      </div>
+      <input type="file" id="bkFile" accept="application/json,.json" hidden>
+    </div>
   </section>
 </main>
 
@@ -772,7 +785,11 @@ html .stage .bubble{left:12px!important;right:12px!important;top:0!important;max
     if(d&&Array.isArray(d.habits)){
       s.habits=d.habits.filter(function(h){return h&&h.id&&h.name}).map(function(h){return {id:String(h.id),name:String(h.name),detail:String(h.detail||''),kind:h.kind==='timer'?'timer':'check',minutes:Math.max(0,parseInt(h.minutes,10)||0)}});
     }
-    if(d&&d.log&&typeof d.log==='object')s.log=d.log;
+    if(d&&d.log&&typeof d.log==='object'&&!Array.isArray(d.log)){
+      Object.keys(d.log).forEach(function(k){
+        if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&Array.isArray(d.log[k]))s.log[k]=d.log[k].filter(function(x){return typeof x==='string'}).slice(0,200);
+      });
+    }
     if(d&&typeof d.celebrated==='string')s.celebrated=d.celebrated;
     if(d&&Array.isArray(d.quick))s.quick=d.quick.filter(function(q){return q&&q.id&&q.name}).map(function(q){return {id:String(q.id),name:String(q.name),date:String(q.date||''),done:!!q.done}});
     return s;
@@ -780,10 +797,39 @@ html .stage .bubble{left:12px!important;right:12px!important;top:0!important;max
   var state;
   try{var raw=localStorage.getItem(LS);state=raw?normalize(JSON.parse(raw)):clone(SEED)}catch(e){state=clone(SEED)}
 
+  /* Zweitkopie in IndexedDB: Rettung, falls iOS localStorage räumt */
+  var IDB_NAME='ryu-rituale',hadLocal=false;
+  try{hadLocal=!!localStorage.getItem(LS)}catch(e){}
+  function idbOpen(){
+    return new Promise(function(res,rej){
+      if(!window.indexedDB)return rej(new Error('noidb'));
+      var r=indexedDB.open(IDB_NAME,1);
+      r.onupgradeneeded=function(){r.result.createObjectStore('kv')};
+      r.onsuccess=function(){res(r.result)};
+      r.onerror=function(){rej(r.error)};
+    });
+  }
+  function idbPut(v){
+    idbOpen().then(function(db){
+      var tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(JSON.stringify(v),'state');
+      tx.oncomplete=function(){db.close()};tx.onerror=function(){db.close()};
+    }).catch(function(){});
+  }
+  function idbGet(){
+    return idbOpen().then(function(db){
+      return new Promise(function(res){
+        var q=db.transaction('kv','readonly').objectStore('kv').get('state');
+        q.onsuccess=function(){db.close();res(q.result||null)};
+        q.onerror=function(){db.close();res(null)};
+      });
+    }).catch(function(){return null});
+  }
+
   var doc=null,saveT=null;
   function snap(){return {habits:state.habits,log:state.log,celebrated:state.celebrated,quick:state.quick}}
   function save(){
     try{localStorage.setItem(LS,JSON.stringify(snap()))}catch(e){}
+    idbPut(snap());
     clearTimeout(saveT);
     saveT=setTimeout(function(){
       if(!doc)return;
@@ -1636,6 +1682,46 @@ html .stage .bubble{left:12px!important;right:12px!important;top:0!important;max
     act('hello',1400);
     quip(h<11?'Guten Morgen. Bereit für den ersten Strich?':h<18?'Schön, dass du da bist.':'Guten Abend. Noch ein Ritual?',4200);
   },500);
+
+  /* Sicherung: Export, Import, Rettung aus IndexedDB */
+  function bkInfo(t){var e=$('#bkInfo');if(e)e.textContent=t}
+  function stamp(){return keyOf(new Date())}
+  function exportData(){
+    var json=JSON.stringify({app:'ryu-rituale',version:2,exported:stamp(),data:snap()},null,1);
+    var name='ryu-rituale-'+stamp()+'.json';
+    var file=null;try{file=new File([json],name,{type:'application/json'})}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+      navigator.share({files:[file],title:'Ryus Rituale Sicherung'}).then(function(){bkInfo('Sicherung exportiert: '+name)}).catch(function(){});
+      return;
+    }
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+    bkInfo('Sicherung exportiert: '+name);
+  }
+  function importData(f){
+    if(!f)return;
+    if(f.size>2*1024*1024){toast('Datei zu groß');return}
+    f.text().then(function(t){
+      var j=JSON.parse(t),d=j&&j.data?j.data:j;
+      if(!d||!Array.isArray(d.habits))throw new Error('format');
+      var n=normalize(d);
+      if(!confirm('Aktuelle Daten ersetzen? '+n.habits.length+' Rituale, '+Object.keys(n.log).length+' Tage aus der Datei.'))return;
+      state=n;save();renderAll();toast('Sicherung geladen');bkInfo('Sicherung geladen.');
+    }).catch(function(){toast('Datei ungültig')});
+  }
+  $('#bkExport').addEventListener('click',exportData);
+  $('#bkImport').addEventListener('click',function(){$('#bkFile').value='';$('#bkFile').click()});
+  $('#bkFile').addEventListener('change',function(){importData(this.files&&this.files[0])});
+  if(navigator.storage&&navigator.storage.persist){
+    navigator.storage.persist().then(function(ok){if(ok)bkInfo('Speicher: dauerhaft geschützt. Sichere trotzdem regelmäßig als Datei.')}).catch(function(){});
+  }
+  if(hadLocal)idbPut(snap());
+  if(!hadLocal){
+    idbGet().then(function(raw){
+      if(!raw||hadLocal)return;
+      try{var d=JSON.parse(raw);if(d&&Array.isArray(d.habits)&&!Object.keys(state.log).length){state=normalize(d);renderAll();toast('Daten aus Zweitkopie wiederhergestellt')}}catch(e){}
+    });
+  }
 
   /* Speicher: privat pro Person, falls verfügbar; sonst nur dieser Browser */
   (async function(){
